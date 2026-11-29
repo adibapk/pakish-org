@@ -73,67 +73,114 @@ html {
   }
 } */
 
-/* *=========== Pakish green theme =========== */
+/* *=========== Pakish "Workbench" theme (2026-11-29) ===========
+   Paper #F5F8F4 · Ink #13261C · Sabz #0A6B42 · Haldi #F2B300 · Neel #2E3B73
+   Light is the default; dark keeps the same roles. */
 @layer base {
   :root {
-    --background: 0 0% 100%;
-    --foreground: 150 10% 10%;
+    --background: 105 22% 96%;
+    --foreground: 147 33% 11%;
 
     --card: 0 0% 100%;
-    --card-foreground: 150 10% 10%;
+    --card-foreground: 147 33% 11%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 150 10% 10%;
+    --popover-foreground: 147 33% 11%;
 
-    --primary: 150 78% 31%;
+    --primary: 155 83% 23%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 150 20% 95%;
-    --secondary-foreground: 150 30% 15%;
+    --secondary: 137 24% 92%;
+    --secondary-foreground: 150 45% 14%;
 
-    --muted: 150 15% 95%;
-    --muted-foreground: 150 10% 40%;
+    --muted: 110 13% 93%;
+    --muted-foreground: 145 11% 33%;
 
-    --accent: 150 20% 95%;
-    --accent-foreground: 150 30% 15%;
+    --accent: 137 24% 92%;
+    --accent-foreground: 150 45% 14%;
 
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
+    --highlight: 44 100% 47%;
+    --highlight-foreground: 147 33% 11%;
+    --link: 229 43% 32%;
 
-    --border: 150 15% 88%;
-    --input: 150 15% 88%;
-    --ring: 150 78% 31%;
-    --radius: 0.5rem;
+    --destructive: 5 58% 44%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 133 13% 85%;
+    --input: 133 13% 80%;
+    --ring: 155 83% 23%;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 150 15% 6%;
-    --foreground: 0 0% 98%;
+    --background: 151 32% 9%;
+    --foreground: 143 22% 93%;
 
-    --card: 150 12% 10%;
-    --card-foreground: 0 0% 95%;
+    --card: 149 31% 12%;
+    --card-foreground: 143 22% 93%;
 
-    --popover: 150 15% 6%;
-    --popover-foreground: 0 0% 98%;
+    --popover: 151 32% 9%;
+    --popover-foreground: 143 22% 93%;
 
-    --primary: 150 70% 42%;
-    --primary-foreground: 0 0% 100%;
+    --primary: 154 58% 44%;
+    --primary-foreground: 150 60% 6%;
 
-    --secondary: 150 15% 18%;
-    --secondary-foreground: 0 0% 98%;
+    --secondary: 147 30% 16%;
+    --secondary-foreground: 143 22% 93%;
 
-    --muted: 150 15% 18%;
-    --muted-foreground: 150 10% 65%;
+    --muted: 147 30% 16%;
+    --muted-foreground: 143 12% 70%;
 
-    --accent: 150 15% 18%;
-    --accent-foreground: 0 0% 98%;
+    --accent: 147 30% 16%;
+    --accent-foreground: 143 22% 93%;
 
-    --destructive: 0 72.2% 50.6%;
-    --destructive-foreground: 0 0% 98%;
+    --highlight: 46 92% 53%;
+    --highlight-foreground: 150 60% 6%;
+    --link: 229 64% 78%;
 
-    --border: 150 15% 18%;
-    --input: 150 15% 18%;
-    --ring: 150 70% 42%;
+    --destructive: 5 70% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 150 29% 19%;
+    --input: 150 29% 24%;
+    --ring: 154 58% 44%;
+  }
+}
+
+@layer base {
+  h1,
+  h2 {
+    font-variation-settings: "wdth" 116;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+  }
+  [lang="ur"],
+  .font-urdu {
+    font-family: var(--font-urdu), "Noto Nastaliq Urdu", serif;
+    line-height: 2.1;
+    letter-spacing: 0;
+    font-variation-settings: normal;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-variation-settings: "wdth" 125;
+    letter-spacing: -0.025em;
+  }
+  /* Hand-marked haldi underline used once per page for the signature line */
+  .haldi-mark {
+    background-image: linear-gradient(hsl(var(--highlight)), hsl(var(--highlight)));
+    background-size: 100% 0.32em;
+    background-position: 0 88%;
+    background-repeat: no-repeat;
   }
 }
 
@@ -287,7 +334,12 @@ html {
   .curriculum-ticker-scroll-parent {
     overflow-x: auto !important;
     overflow-y: hidden !important;
-    scrollbar-gutter: stable;
+  }
+
+  @supports (scrollbar-gutter: stable) {
+    .curriculum-ticker-scroll-parent {
+      scrollbar-gutter: stable;
+    }
   }
 
   .curriculum-ticker-track {
@@ -305,10 +357,17 @@ html {
 }
 
 /* Hide scrollbars on the mobile trust rail while keeping it scrollable/accessible */
-.scrollbar-none {
-  scrollbar-width: none;
-}
-
 .scrollbar-none::-webkit-scrollbar {
   display: none;
+}
+
+@supports (scrollbar-width: none) {
+  .scrollbar-none {
+    scrollbar-width: none;
+  }
+}
+
+.dark .haldi-mark {
+  background-size: 100% 0.18em;
+  background-position: 0 96%;
 }

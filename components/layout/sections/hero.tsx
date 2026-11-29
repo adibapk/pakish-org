@@ -1,88 +1,100 @@
-import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { HeroVisual } from "@/components/layout/sections/hero-visual";
-import { SLOGAN_ENGLISH, SLOGAN_ROMAN_URDU, COUNSELLING_WHATSAPP_URL } from "@/lib/delivery-model";
-import { ArrowRight, Building2, MessageCircle, User, Users } from "lucide-react";
+import { getAllCourses, getCoursePath } from "@/lib/courses";
+import { COUNSELLING_WHATSAPP_URL, SLOGAN_ENGLISH } from "@/lib/delivery-model";
+import { MessageCircle } from "lucide-react";
 import Link from "next/link";
 
-const heroIndicators = [
-  { icon: User, label: "1-to-1 Online" },
-  { icon: Users, label: "Small Groups" },
-  { icon: Building2, label: "Team Training" },
-  { icon: MessageCircle, label: "Free Counselling" },
-];
+export const SLOGAN_URDU = "ہم پڑھاتے نہیں، سکھاتے ہیں";
+
+/** Real projects from the course pages: the proof of "sikhatay hain". */
+function getBuildList() {
+  return getAllCourses()
+    .filter((course) => course.projectExample)
+    .slice(0, 5)
+    .map((course) => ({
+      project: course.projectExample!.title,
+      course: course.shortTitle,
+      href: `${getCoursePath(course.slug)}#sample-project`,
+      duration: course.duration,
+    }));
+}
 
 export const HeroSection = () => {
+  const builds = getBuildList();
+
   return (
-    <section className="container w-full pt-8 pb-6 sm:pt-10 md:pt-12 md:pb-8">
-      <div className="grid items-center gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14">
-        <div className="text-center lg:text-left">
-          <Badge variant="outline" className="gap-2 py-2 text-sm">
-            Backed by Pakish Group · Est. 1999
-          </Badge>
-          <p className="mt-4 text-base font-semibold text-primary md:text-lg">
-            &ldquo;{SLOGAN_ROMAN_URDU}&rdquo;
-            <span className="ml-2 font-normal text-muted-foreground">
-              {SLOGAN_ENGLISH}
-            </span>
+    <section className="container w-full pb-12 pt-10 md:pb-20 md:pt-16">
+      <div className="grid items-start gap-12 lg:grid-cols-[1.3fr_0.7fr] lg:gap-14">
+        <div>
+          <p className="text-sm font-medium text-muted-foreground">
+            Pakish Institute, backed by Pakish Group since 1999
           </p>
 
-          <h1 className="mt-3 text-3xl font-bold leading-tight sm:text-4xl md:text-5xl lg:text-[3.25rem]">
-            IT &amp; AI Courses at{" "}
-            <span className="text-primary">Pakish Institute</span>
+          <p className="font-display mt-6 text-[2.35rem] font-extrabold leading-[1.05] text-foreground sm:text-5xl xl:text-[4.25rem]">
+            <span className="haldi-mark box-decoration-clone">Hum parhatay nahi,</span>
+            <br />
+            sikhatay hain.
+          </p>
+          <p
+            lang="ur"
+            dir="rtl"
+            className="font-urdu mt-5 w-fit text-2xl !leading-[2.3] text-primary sm:text-3xl"
+          >
+            {SLOGAN_URDU}
+          </p>
+          <p className="mt-2 text-base text-muted-foreground">{SLOGAN_ENGLISH}</p>
+
+          <h1 className="mt-8 max-w-2xl text-2xl font-bold leading-snug sm:text-3xl">
+            Practical IT and AI courses, live online across Pakistan and in Karachi
           </h1>
-
-          <p className="mx-auto mt-5 max-w-xl text-base text-muted-foreground md:text-lg lg:mx-0">
-            Build practical skills in Generative AI, automation, full-stack
-            development, WordPress, cloud and AI-powered freelancing — live
-            1-to-1 or in small groups online, as team training for your
-            organisation, or at our Karachi campus on request. Start with free
-            counselling on WhatsApp.
+          <p className="mt-4 max-w-xl text-lg leading-relaxed text-muted-foreground">
+            Learn Generative AI, automation, web development, WordPress, cloud
+            and freelancing 1-to-1 or in a small group with a working
+            instructor, or bring us in to train your team. Every course ends in
+            something you have built yourself.
           </p>
 
-          <div className="mt-7 flex flex-col items-center gap-3 sm:flex-row lg:justify-start">
-            <Button
-              asChild
-              size="lg"
-              className="w-full font-bold group/arrow sm:w-auto"
-            >
-              <Link href="/courses">
-                Explore Courses
-                <ArrowRight className="ml-2 size-5 transition-transform group-hover/arrow:translate-x-1 motion-reduce:transition-none" />
-              </Link>
+          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+            <Button asChild size="lg" className="font-semibold">
+              <Link href="/courses">Explore courses</Link>
             </Button>
-
-            <Button
-              asChild
-              size="lg"
-              variant="secondary"
-              className="w-full font-bold sm:w-auto"
-            >
-              <a
-                href={COUNSELLING_WHATSAPP_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
+            <Button asChild size="lg" variant="outline" className="font-semibold">
+              <a href={COUNSELLING_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
                 <MessageCircle className="mr-2 size-5" aria-hidden="true" />
-                Free Counselling
+                Get free counselling
               </a>
             </Button>
           </div>
-
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-2 lg:justify-start">
-            {heroIndicators.map(({ icon: Icon, label }) => (
-              <span
-                key={label}
-                className="inline-flex items-center gap-1.5 rounded-full border border-border bg-muted/50 px-3 py-1.5 text-xs font-medium text-muted-foreground"
-              >
-                <Icon className="size-3.5 text-primary" />
-                {label}
-              </span>
-            ))}
-          </div>
+          <p className="mt-4 text-sm text-muted-foreground">
+            Counselling is free on WhatsApp. Fees are confirmed in writing before you pay.
+          </p>
         </div>
 
-        <HeroVisual />
+        <aside
+          aria-labelledby="builds-heading"
+          className="rounded-[1.5rem] border border-border bg-card p-6 sm:p-8"
+        >
+          <h2 id="builds-heading" className="text-xl font-bold">
+            What learners build here
+          </h2>
+          <p className="mt-1 text-sm text-muted-foreground">
+            Real project briefs from our course pages.
+          </p>
+          <ul className="mt-6 divide-y divide-border">
+            {builds.map((build) => (
+              <li key={build.project}>
+                <Link href={build.href} className="group block rounded-md py-4">
+                  <span className="block font-semibold leading-snug text-foreground group-hover:text-primary">
+                    {build.project}
+                  </span>
+                  <span className="mt-1 block text-sm text-muted-foreground">
+                    {build.course}, {build.duration}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </aside>
       </div>
     </section>
   );

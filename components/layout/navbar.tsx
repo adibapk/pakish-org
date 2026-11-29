@@ -39,9 +39,9 @@ import {
 const courseNavItems = getCourseNavItems();
 
 const navTriggerClass =
-  "h-9 shrink-0 bg-card px-3 text-sm font-medium motion-reduce:transition-none";
+  "h-9 shrink-0 bg-transparent px-3 text-sm font-medium text-foreground motion-reduce:transition-none";
 const navLinkClass =
-  "h-9 shrink-0 bg-card px-3 text-sm font-medium motion-reduce:transition-none";
+  "h-9 shrink-0 bg-transparent px-3 text-sm font-medium text-foreground motion-reduce:transition-none";
 
 function DropdownLink({
   href,
@@ -116,7 +116,7 @@ export const Navbar = () => {
   return (
     <header
       data-testid="site-header"
-      className="relative z-50 mx-auto top-5 sticky w-full max-w-screen-2xl rounded-2xl border border-secondary bg-card px-2 py-2 shadow-inner sm:w-[96%]"
+      className="sticky top-0 z-50 w-full border-b border-border bg-background/90 px-3 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:px-6"
     >
       <div className="flex min-h-14 items-center justify-between gap-2">
         <BrandLogo href="/" className="shrink-0" imageClassName="h-10 sm:h-11" />

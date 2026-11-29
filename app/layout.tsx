@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Inter } from "next/font/google";
+import { Archivo, Noto_Nastaliq_Urdu } from "next/font/google";
 import "./globals.css";
 import { cn } from "@/lib/utils";
 import { Navbar } from "@/components/layout/navbar";
@@ -14,7 +14,19 @@ import {
 } from "@/lib/seo";
 import { SITE_ICONS } from "@/lib/site-icons";
 
-const inter = Inter({ subsets: ["latin"] });
+const archivo = Archivo({
+  subsets: ["latin"],
+  axes: ["wdth"],
+  variable: "--font-sans",
+  display: "swap",
+});
+
+const nastaliq = Noto_Nastaliq_Urdu({
+  subsets: ["arabic"],
+  variable: "--font-urdu",
+  display: "swap",
+  preload: false,
+});
 
 const DEFAULT_TITLE =
   "Professional IT & AI Courses in Pakistan | Pakish Institute";
@@ -86,7 +98,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={cn("min-h-screen bg-background", inter.className)}>
+      <body className={cn("min-h-screen bg-background font-sans antialiased", archivo.variable, nastaliq.variable)}>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{
@@ -146,7 +158,7 @@ export default function RootLayout({
         />
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
+          defaultTheme="light"
           enableSystem
           disableTransitionOnChange
         >

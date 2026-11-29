@@ -31,8 +31,8 @@ const socialLinks = [
 
 export const FooterSection = () => {
   return (
-    <footer id="footer" className="container py-16 sm:py-20">
-      <div className="p-10 bg-card border border-secondary rounded-2xl">
+    <footer id="footer" className="mt-8 w-full border-t border-border bg-secondary/60 py-14 sm:py-16">
+      <div className="container">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-8">
           <div className="sm:col-span-2">
             <BrandLogo href="/" imageClassName="h-12" />
