@@ -126,6 +126,12 @@ export const OG_CARDS: Record<string, OgCard> = {
     description: "Ownership, renewals, DNS and backups",
     accent: "#fbbf24",
   },
+  "qatar-domain-eligibility-before-launch": {
+    eyebrow: "Freelancing field guide",
+    title: "Confirm Your .qa Domain Before You Print",
+    description: "Qatar eligibility and a launch URL you already control",
+    accent: "#fbbf24",
+  },
   "from-customer-enquiry-to-invoice": {
     eyebrow: "Business workflow exercise",
     title: "From Customer Enquiry to Invoice",

@@ -3,6 +3,7 @@ import path from "node:path";
 import sharp from "sharp";
 
 const cards = {
+  "qatar-domain-eligibility-before-launch": ["Freelancing field guide", "Confirm Your .qa Domain Before You Print", "Qatar eligibility and a launch URL you already control", "#fbbf24"],
   home: ["Professional technology training", "Professional IT & AI Courses in Pakistan", "Karachi · Live online · Team training", "#34d399"],
   admission: ["Pakish Institute admission", "Apply for Professional IT & AI Courses", "Course counseling · Transparent fees · Academy access", "#5eead4"],
   privacy: ["Trust & transparency", "How Pakish Institute Handles Application Information", "Clear choices for admission and fee-support review", "#a7f3d0"],
