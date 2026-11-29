@@ -40,3 +40,29 @@ describe("i18n", () => {
     assert.equal(languageAlternates("/")["en-PK"], "https://pakish.org");
   });
 });
+
+import { HELP_COPY, REFUND_COPY, TERMS_COPY, WE_COPY } from "./pages";
+import { WORKSHOP_COPY } from "./workshops";
+import { ADMISSION_FORM_COPY } from "./form";
+import { getLocalizedNav } from "./nav";
+
+describe("i18n phase C2", () => {
+  it("translates workshops, women's empowerment, help and policy summaries", () => {
+    for (const locale of ["rur", "ur"] as const) {
+      assert.ok(WORKSHOP_COPY[locale].form.options["Regular user"]);
+      assert.equal(Object.keys(WORKSHOP_COPY[locale].sessions).length, 3);
+      assert.equal(WE_COPY[locale].activities.length, 4);
+      assert.ok(HELP_COPY[locale].sections.length >= 6);
+      assert.match(TERMS_COPY[locale].bindingNote, /2026-11-29/);
+      assert.match(REFUND_COPY[locale].bindingNote, /2026-11-29/);
+      assert.ok(ADMISSION_FORM_COPY[locale].formats["group-online"]);
+    }
+  });
+
+  it("builds localized navigation that stays inside the chosen language", () => {
+    const nav = getLocalizedNav("ur");
+    assert.ok(nav.courses.every((link) => link.href.startsWith("/ur/courses/")));
+    assert.ok(nav.training.some((link) => link.href.startsWith("/ur/admission?training=group-online")));
+    assert.equal(getLocalizedNav("en").allCourses.href, "/courses");
+  });
+});

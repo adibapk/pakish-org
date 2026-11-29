@@ -40,6 +40,9 @@ import {
 } from "@/lib/admission";
 import { COUNSELLING, COUNSELLING_WHATSAPP_URL } from "@/lib/delivery-model";
 import { POLICY_VERSION } from "@/lib/legal/policy-meta";
+import type { Locale } from "@/lib/i18n/config";
+import { getCourseTranslation } from "@/lib/i18n/courses";
+import { ADMISSION_FORM_COPY } from "@/lib/i18n/form";
 import { DISCOVERY_SOURCES, DISCOVERY_SOURCE_LABELS } from "@/lib/admission/discovery-source";
 import type { PublicAdmissionLeadResponse } from "@/lib/admission/lead";
 import { trackEvent } from "@/lib/analytics";
@@ -100,8 +103,9 @@ interface CourseAdmissionFormProps {
   initialCourseSlug?: string;
   initialMessage?: string;
   initialTraining?: string;
-  /** Rendered inside a localized page that already has its own H1. */
+  /** Rendered inside a localized page that already has its own H1 and intro. */
   embedded?: boolean;
+  locale?: Locale;
 }
 
 export function CourseAdmissionForm({
@@ -109,8 +113,12 @@ export function CourseAdmissionForm({
   initialMessage,
   initialTraining,
   embedded = false,
+  locale = "en",
 }: CourseAdmissionFormProps) {
   const HeadingTag = embedded ? "h2" : "h1";
+  const t = ADMISSION_FORM_COPY[locale];
+  const courseLabel = (slug: CourseSlug, fallback: string) =>
+    locale === "en" ? fallback : getCourseTranslation(locale, slug).title;
   const courses = useMemo(() => getAllCourses(), []);
   const validInitial = getCourseBySlug(initialCourseSlug ?? "")?.slug;
 
@@ -255,7 +263,8 @@ export function CourseAdmissionForm({
 
   return (
     <section className="container pb-16 pt-12 sm:pb-24 sm:pt-16">
-      <div className="mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start">
+      <div className={embedded ? "mx-auto max-w-2xl" : "mx-auto grid max-w-6xl gap-8 lg:grid-cols-[0.9fr_1.1fr] lg:items-start"}>
+        {!embedded && (
         <div className="space-y-6">
           <div>
             <p className="mb-2 text-lg tracking-wider text-primary">
@@ -336,13 +345,12 @@ export function CourseAdmissionForm({
           </div>
         </div>
 
+        )}
+
         <Card className="border-secondary">
           <CardHeader>
-            <CardTitle>Admission Request</CardTitle>
-            <CardDescription>
-              Your request is saved securely for staff review. You can continue
-              on WhatsApp and payment steps after submitting.
-            </CardDescription>
+            <CardTitle>{t.cardTitle}</CardTitle>
+            <CardDescription>{t.cardDescription}</CardDescription>
           </CardHeader>
           <CardContent>
             <Form {...form}>
@@ -365,10 +373,10 @@ export function CourseAdmissionForm({
                   name="fullName"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Full Name</FormLabel>
+                      <FormLabel>{t.fullName}</FormLabel>
                       <FormControl>
                         <Input
-                          placeholder="Your full name"
+                          placeholder={t.fullNamePlaceholder}
                           autoComplete="name"
                           {...field}
                         />
@@ -383,7 +391,7 @@ export function CourseAdmissionForm({
                   name="whatsapp"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>WhatsApp Number</FormLabel>
+                      <FormLabel>{t.whatsapp}</FormLabel>
                       <FormControl>
                         <Input
                           placeholder="03XX XXXXXXX"
@@ -402,7 +410,7 @@ export function CourseAdmissionForm({
                   name="email"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Email Address (optional)</FormLabel>
+                      <FormLabel>{t.email}</FormLabel>
                       <FormControl>
                         <Input
                           type="email"
@@ -421,7 +429,7 @@ export function CourseAdmissionForm({
                   name="courseSlug"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Select Course</FormLabel>
+                      <FormLabel>{t.course}</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         value={field.value}
@@ -429,13 +437,13 @@ export function CourseAdmissionForm({
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Choose a course" />
+                            <SelectValue placeholder={t.coursePlaceholder} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
                           {courses.map((course) => (
                             <SelectItem key={course.id} value={course.slug}>
-                              {course.title}
+                              {courseLabel(course.slug, course.title)}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -450,14 +458,14 @@ export function CourseAdmissionForm({
                   name="trainingPreference"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>How would you like to learn?</FormLabel>
+                      <FormLabel>{t.format}</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         value={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Choose a learning format" />
+                            <SelectValue placeholder={t.formatPlaceholder} />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -466,7 +474,7 @@ export function CourseAdmissionForm({
                               key={option.value}
                               value={option.value}
                             >
-                              {option.label}
+                              {t.formats[option.value] ?? option.label}
                             </SelectItem>
                           ))}
                         </SelectContent>
@@ -482,19 +490,15 @@ export function CourseAdmissionForm({
                     name="groupSize"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Group size, if you already have a group (optional)</FormLabel>
+                        <FormLabel>{t.groupSize}</FormLabel>
                         <FormControl>
                           <Input
                             inputMode="numeric"
-                            placeholder="For example 4"
+                            placeholder={t.groupSizePlaceholder}
                             {...field}
                           />
                         </FormControl>
-                        <p className="text-xs text-muted-foreground">
-                          No group yet? Leave this empty and we can try to add
-                          you to one. Groups of 3 to 6 usually pay up to 25%
-                          less per person.
-                        </p>
+                        <p className="text-xs text-muted-foreground">{t.groupSizeHelp}</p>
                         <FormMessage />
                       </FormItem>
                     )}
@@ -507,16 +511,16 @@ export function CourseAdmissionForm({
                     name="platformPreference"
                     render={({ field }) => (
                       <FormItem>
-                        <FormLabel>Preferred class platform (optional)</FormLabel>
+                        <FormLabel>{t.platform}</FormLabel>
                         <FormControl>
                           <select
                             {...field}
                             className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                           >
-                            <option value="">Select a platform</option>
+                            <option value="">{t.platformPlaceholder}</option>
                             {PLATFORM_PREFERENCE_OPTIONS.map((option) => (
                               <option key={option.value} value={option.value}>
-                                {option.label}
+                                {t.platforms[option.value]}
                               </option>
                             ))}
                           </select>
@@ -539,10 +543,7 @@ export function CourseAdmissionForm({
                           checked={Boolean(field.value)}
                           onChange={(event) => field.onChange(event.target.checked)}
                         />
-                        <span>
-                          I&apos;d like a free counselling call to help me choose
-                          the right course and format.
-                        </span>
+                        <span>{t.counselling}</span>
                       </label>
                     </FormItem>
                   )}
@@ -553,13 +554,13 @@ export function CourseAdmissionForm({
                   name="discoverySource"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>How did you first hear about Pakish Institute? (optional)</FormLabel>
+                      <FormLabel>{t.discovery}</FormLabel>
                       <FormControl>
                         <select
                           {...field}
                           className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                          <option value="">Select a source</option>
+                          <option value="">{t.discoveryPlaceholder}</option>
                           {DISCOVERY_SOURCES.map((source) => (
                             <option key={source} value={source}>{DISCOVERY_SOURCE_LABELS[source]}</option>
                           ))}
@@ -575,10 +576,10 @@ export function CourseAdmissionForm({
                   name="message"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Message / Requirements (optional)</FormLabel>
+                      <FormLabel>{t.message}</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Your goals, preferred days and times, team size, or anything you want advice on"
+                          placeholder={t.messagePlaceholder}
                           className="min-h-[110px]"
                           {...field}
                         />
@@ -600,12 +601,12 @@ export function CourseAdmissionForm({
                   {submitting ? (
                     <>
                       <Loader2 className="mr-2 size-4 animate-spin" />
-                      Submitting…
+                      {t.submitting}
                     </>
                   ) : (
                     <>
                       <MessageCircle className="mr-2 size-4" />
-                      Submit Admission Request
+                      {t.submit}
                     </>
                   )}
                 </Button>

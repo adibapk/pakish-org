@@ -371,3 +371,27 @@ html {
   background-size: 100% 0.18em;
   background-position: 0 96%;
 }
+
+/* Nastaliq needs taller lines than Latin headings */
+.font-urdu h1,
+.font-urdu h2,
+.font-urdu h3,
+.font-urdu legend,
+.font-urdu label {
+  line-height: 1.9;
+}
+
+.font-urdu .text-xs,
+.font-urdu .text-sm {
+  line-height: 2;
+}
+
+.font-urdu button[role="combobox"],
+.font-urdu input,
+.font-urdu select {
+  height: auto;
+  min-height: 2.75rem;
+  line-height: 2;
+  padding-top: 0.35rem;
+  padding-bottom: 0.35rem;
+}

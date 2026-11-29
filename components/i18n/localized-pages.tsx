@@ -432,9 +432,7 @@ export function LocalizedAdmissionPage({ locale, course, training }: { locale: L
           </div>
         </div>
       </section>
-      <div lang="en" dir="ltr" className="font-sans">
-        <CourseAdmissionForm initialCourseSlug={course} initialTraining={training} embedded />
-      </div>
+      <CourseAdmissionForm initialCourseSlug={course} initialTraining={training} embedded locale={locale} />
     </LocaleShell>
   );
 }

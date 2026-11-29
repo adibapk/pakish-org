@@ -376,7 +376,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       title: "Admission ke liye apply karein", metaTitle: "Admission | Pakish Institute",
       intro: "Apply karna muft hai aur ye koi khareedari nahi. Batayein aap kya aur kaise seekhna chahte hain: 1-to-1, chhota group, team training ya campus. Hum muft counselling ke liye call ya message karenge, plan tay karenge, aur payment se pehle likhit mein fees bhejenge.",
       whatsappTitle: "Sab se aasaan: WhatsApp", whatsappText: "Apna naam, shehar, pasandeeda course aur seekhne ka tareeqa WhatsApp par bhej dein. Hum jald jawab dete hain.",
-      formTitle: "Ya online form bharein", formNote: "Form ke khanay English mein hain, lekin bharna aasaan hai: naam, WhatsApp number, course aur seekhne ka tareeqa.",
+      formTitle: "Ya online form bharein", formNote: "Form bharna aasaan hai: naam, WhatsApp number, course aur seekhne ka tareeqa. Bas 1 minute lagta hai.",
       policyNote: "Payment se pehle Terms aur Payment & Cancellation Policy zaroor parhein (English version qanooni tor par laagu hai).",
     },
     footer: {
@@ -463,7 +463,7 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
       title: "داخلے کے لیے اپلائی کریں", metaTitle: "داخلہ | پاکش انسٹیٹیوٹ",
       intro: "اپلائی کرنا مفت ہے اور یہ کوئی خریداری نہیں۔ بتائیں آپ کیا اور کیسے سیکھنا چاہتے ہیں: ون ٹو ون، چھوٹا گروپ، ٹیم ٹریننگ یا کیمپس۔ ہم مفت مشاورت کے لیے کال یا پیغام کریں گے، منصوبہ طے کریں گے، اور ادائیگی سے پہلے تحریری طور پر فیس بھیجیں گے۔",
       whatsappTitle: "سب سے آسان: واٹس ایپ", whatsappText: "اپنا نام، شہر، پسندیدہ کورس اور سیکھنے کا طریقہ واٹس ایپ پر بھیج دیں۔ ہم جلد جواب دیتے ہیں۔",
-      formTitle: "یا آن لائن فارم پُر کریں", formNote: "فارم کے خانے انگریزی میں ہیں، مگر پُر کرنا آسان ہے: نام، واٹس ایپ نمبر، کورس اور سیکھنے کا طریقہ۔",
+      formTitle: "یا آن لائن فارم پُر کریں", formNote: "فارم پُر کرنا آسان ہے: نام، واٹس ایپ نمبر، کورس اور سیکھنے کا طریقہ۔ بس ایک منٹ لگتا ہے۔",
       policyNote: "ادائیگی سے پہلے شرائط اور ادائیگی و منسوخی کی پالیسی ضرور پڑھیں (انگریزی نسخہ قانونی طور پر لاگو ہے)۔",
     },
     footer: {

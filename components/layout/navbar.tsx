@@ -28,18 +28,14 @@ import { ToggleTheme } from "./toogle-theme";
 import { LanguageSwitcher } from "./language-switcher";
 import { localizePath, parseLocalePath } from "@/lib/i18n/config";
 import { SITE_COPY } from "@/lib/i18n/content";
+import { getLocalizedNav } from "@/lib/i18n/nav";
 import { cn } from "@/lib/utils";
 import { ACADEMY_LOGIN_URL } from "@/lib/academy";
 import {
-  DESKTOP_PRIMARY_LINKS,
-  getCourseNavItems,
   isNavActive,
-  MOBILE_SUPPORT_LINKS,
   resolveNavHref,
-  TRAINING_LINKS,
 } from "@/lib/navigation/site-nav";
 
-const courseNavItems = getCourseNavItems();
 
 const navTriggerClass =
   "h-9 shrink-0 bg-transparent px-3 text-sm font-medium text-foreground motion-reduce:transition-none";
@@ -117,9 +113,11 @@ export const Navbar = () => {
   const closeMenu = React.useCallback(() => setIsOpen(false), []);
   const { locale } = parseLocalePath(pathname || "/");
   const navCopy = SITE_COPY[locale].nav;
+  const nav = React.useMemo(() => getLocalizedNav(locale), [locale]);
 
   return (
     <header
+      lang={locale === "en" ? undefined : locale === "ur" ? "ur" : "ur-Latn"}
       data-testid="site-header"
       className="sticky top-0 z-50 w-full border-b border-border bg-background/90 px-3 py-2 backdrop-blur supports-[backdrop-filter]:bg-background/75 sm:px-6"
     >
@@ -133,23 +131,23 @@ export const Navbar = () => {
           <NavigationMenuList className="flex-nowrap gap-0.5">
             <NavigationMenuItem>
               <NavigationMenuTrigger className={navTriggerClass}>
-                Courses
+                {nav.coursesLabel}
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="grid w-[min(100vw-2rem,36rem)] grid-cols-1 gap-0.5 p-3 sm:grid-cols-2">
                   <li className="sm:col-span-2">
                     <DropdownLink
-                      href="/courses"
-                      title="View All Courses"
-                      description="Browse AI, web, cloud and digital skills programs."
+                      href={nav.allCourses.href}
+                      title={nav.allCourses.label}
+                      description={nav.allCourses.description}
                     />
                   </li>
-                  {courseNavItems.map(({ href, title, description }) => (
+                  {nav.courses.map(({ href, label, description }) => (
                     <li key={href}>
                       <DropdownLink
                         href={href}
-                        title={title}
-                        description={description}
+                        title={label}
+                        description={description ?? ""}
                       />
                     </li>
                   ))}
@@ -159,11 +157,11 @@ export const Navbar = () => {
 
             <NavigationMenuItem>
               <NavigationMenuTrigger className={navTriggerClass}>
-                Training
+                {nav.trainingLabel}
               </NavigationMenuTrigger>
               <NavigationMenuContent>
                 <ul className="flex w-[min(100vw-2rem,20rem)] flex-col gap-0.5 p-3">
-                  {TRAINING_LINKS.map(({ href, label, description }) => (
+                  {nav.training.map(({ href, label, description }) => (
                     <li key={href}>
                       <DropdownLink
                         href={resolveNavHref(href, pathname)}
@@ -176,7 +174,7 @@ export const Navbar = () => {
               </NavigationMenuContent>
             </NavigationMenuItem>
 
-            {DESKTOP_PRIMARY_LINKS.map(({ href, label, external }) => {
+            {nav.primary.map(({ href, label, external }) => {
               const resolved = external ? href : resolveNavHref(href, pathname);
               const active = isNavActive(href, pathname);
               return (
@@ -237,34 +235,28 @@ export const Navbar = () => {
                   <LanguageSwitcher className="mb-4 w-fit sm:hidden" />
                   <nav className="flex flex-col gap-4 px-1" aria-label="Mobile">
                     <section>
-                      <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                        Learn
+                      <p className="mb-1 px-3 text-xs font-semibold text-muted-foreground">
+                        {nav.labels.learn}
                       </p>
                       <div className="flex flex-col">
                         <MobileNavLink
-                          href="/courses"
-                          label="View All Courses"
+                          href={nav.allCourses.href}
+                          label={nav.allCourses.label}
                           pathname={pathname}
                           onNavigate={closeMenu}
-                          active={pathname === "/courses"}
+                          active={pathname === nav.allCourses.href}
                         />
-                        {courseNavItems.map(({ href, title }) => (
+                        {nav.courses.map(({ href, label }) => (
                           <MobileNavLink
                             key={href}
                             href={href}
-                            label={title}
+                            label={label}
                             pathname={pathname}
                             onNavigate={closeMenu}
                             active={pathname === href}
                           />
                         ))}
-                        <MobileNavLink
-                          href="/#learning-options"
-                          label="Training Options"
-                          pathname={pathname}
-                          onNavigate={closeMenu}
-                        />
-                        {TRAINING_LINKS.map(({ href, label }) => (
+                        {nav.training.map(({ href, label }) => (
                           <MobileNavLink
                             key={href}
                             href={href}
@@ -280,36 +272,34 @@ export const Navbar = () => {
                     <Separator />
 
                     <section>
-                      <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                        Community
+                      <p className="mb-1 px-3 text-xs font-semibold text-muted-foreground">
+                        {nav.labels.community}
                       </p>
                       <div className="flex flex-col">
-                        <MobileNavLink
-                          href="/womens-empowerment"
-                          label="Women's Empowerment"
-                          pathname={pathname}
-                          onNavigate={closeMenu}
-                          active={pathname.startsWith("/womens-empowerment")}
-                        />
-                        <MobileNavLink
-                          href="/insights"
-                          label="Insights"
-                          pathname={pathname}
-                          onNavigate={closeMenu}
-                          active={pathname.startsWith("/insights")}
-                        />
+                        {nav.primary
+                          .filter((link) => !link.external)
+                          .map(({ href, label }) => (
+                            <MobileNavLink
+                              key={href}
+                              href={href}
+                              label={label}
+                              pathname={pathname}
+                              onNavigate={closeMenu}
+                              active={pathname.startsWith(href)}
+                            />
+                          ))}
                       </div>
                     </section>
 
                     <Separator />
 
                     <section>
-                      <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                        Student Access
+                      <p className="mb-1 px-3 text-xs font-semibold text-muted-foreground">
+                        {nav.labels.access}
                       </p>
                       <MobileNavLink
                         href={ACADEMY_LOGIN_URL}
-                        label="Academy Login"
+                        label={navCopy.academy}
                         pathname={pathname}
                         external
                         onNavigate={closeMenu}
@@ -319,11 +309,11 @@ export const Navbar = () => {
                     <Separator />
 
                     <section>
-                      <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-                        Admissions &amp; Support
+                      <p className="mb-1 px-3 text-xs font-semibold text-muted-foreground">
+                        {nav.labels.support}
                       </p>
                       <div className="flex flex-col">
-                        {MOBILE_SUPPORT_LINKS.map(({ href, label }) => (
+                        {nav.support.map(({ href, label }) => (
                           <MobileNavLink
                             key={href}
                             href={href}

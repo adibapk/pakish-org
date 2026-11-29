@@ -30,6 +30,11 @@ export function getLocalizedBasePaths(): string[] {
     "/course-fees",
     "/campus/gulshan-e-iqbal",
     "/admission",
+    "/workshops",
+    "/womens-empowerment",
+    "/help",
+    "/terms",
+    "/refund-policy",
   ];
 }
 
