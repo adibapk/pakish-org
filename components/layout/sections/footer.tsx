@@ -3,25 +3,27 @@ import { ACADEMY_LOGIN_URL } from "@/lib/academy";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
 import { LOCALE_META, LOCALES, localizePath, type Locale } from "@/lib/i18n/config";
-import { SITE_COPY } from "@/lib/i18n/content";
+import { CHROME_COPY, SITE_COPY, type ChromeCopy } from "@/lib/i18n/content";
+import { localizeHref } from "@/lib/i18n/links";
+import { cn } from "@/lib/utils";
 import Image from "next/image";
 import Link from "next/link";
 
-const quickLinks = [
-  { href: "/courses", label: "Courses" },
-  { href: "/admission", label: "Admission" },
-  { href: "/help", label: "Help" },
-  { href: "/help/students", label: "Student Guide" },
-  { href: "/payment-methods", label: "Payment Methods" },
-  { href: "/womens-empowerment", label: "Women's Empowerment" },
-  { href: ACADEMY_LOGIN_URL, label: "Academy Login" },
-  { href: "/insights", label: "Insights" },
-  { href: "/privacy", label: "Privacy" },
-  { href: "/ai-agents", label: "AI Agents & A2A" },
-  { href: "/terms", label: "Terms" },
-  { href: "/refund-policy", label: "Payment & Cancellation" },
-  { href: "/#contact", label: "Contact" },
-  { href: "/#faq", label: "FAQ" },
+const quickLinks: { href: string; key: keyof ChromeCopy["links"] }[] = [
+  { href: "/courses", key: "courses" },
+  { href: "/admission", key: "admission" },
+  { href: "/help", key: "help" },
+  { href: "/help/students", key: "studentGuide" },
+  { href: "/payment-methods", key: "payment" },
+  { href: "/womens-empowerment", key: "womensEmpowerment" },
+  { href: ACADEMY_LOGIN_URL, key: "academy" },
+  { href: "/insights", key: "insights" },
+  { href: "/privacy", key: "privacy" },
+  { href: "/ai-agents", key: "agents" },
+  { href: "/terms", key: "terms" },
+  { href: "/refund-policy", key: "refund" },
+  { href: "/#contact", key: "contact" },
+  { href: "/#faq", key: "faq" },
 ];
 
 const socialLinks = [
@@ -33,8 +35,15 @@ const socialLinks = [
 
 export const FooterSection = ({ locale = "en" }: { locale?: Locale }) => {
   const copy = SITE_COPY[locale].footer;
+  const chrome = CHROME_COPY[locale];
+  const isLocalized = locale !== "en";
   return (
-    <footer id="footer" className="mt-8 w-full border-t border-border bg-secondary/60 py-14 sm:py-16">
+    <footer
+      id="footer"
+      lang={isLocalized ? LOCALE_META[locale].htmlLang : undefined}
+      dir={isLocalized ? LOCALE_META[locale].dir : undefined}
+      className={cn("mt-8 w-full border-t border-border bg-secondary/60 py-14 sm:py-16", locale === "ur" && "font-urdu")}
+    >
       <div className="container">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-8">
           <div className="sm:col-span-2">
@@ -46,7 +55,7 @@ export const FooterSection = ({ locale = "en" }: { locale?: Locale }) => {
             >
               {copy.tagline}
             </p>
-            <nav aria-label="Language" className="mt-4 flex flex-wrap gap-3 text-sm">
+            <nav aria-label={chrome.languageNav} className="mt-4 flex flex-wrap gap-3 text-sm">
               {LOCALES.map((option) => (
                 <Link
                   key={option}
@@ -66,14 +75,14 @@ export const FooterSection = ({ locale = "en" }: { locale?: Locale }) => {
             )}
             <div className="mt-6">
               <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
-                Authorized Partner
+                {chrome.authorizedPartner}
               </p>
               <a
                 href="https://pakish.net"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-3 rounded-xl border border-secondary bg-secondary/30 px-4 py-2.5 opacity-80 transition-opacity hover:opacity-100"
-                aria-label="Primary Infrastructure Partner — Pakish.NET"
+                aria-label={`${chrome.infrastructurePartner} — Pakish.NET`}
               >
                 <Image
                   src="/sponsors/pakish-net.svg"
@@ -83,30 +92,31 @@ export const FooterSection = ({ locale = "en" }: { locale?: Locale }) => {
                   className="h-7 w-auto"
                 />
                 <Badge variant="outline" className="text-xs font-normal">
-                  Primary Infrastructure Partner
+                  {chrome.infrastructurePartner}
                 </Badge>
               </a>
             </div>
           </div>
 
           <div className="flex flex-col gap-2">
-            <h3 className="font-bold text-lg">Quick Links</h3>
-            {quickLinks.map(({ href, label }) => (
+            <h3 className="font-bold text-lg">{chrome.quickLinks}</h3>
+            {quickLinks.map(({ href, key }) => (
               <Link
                 key={href}
-                href={href}
+                href={localizeHref(href, locale)}
                 className="opacity-60 hover:opacity-100 transition-opacity"
               >
-                {label}
+                {chrome.links[key]}
               </Link>
             ))}
           </div>
 
           <div className="flex flex-col gap-2">
-            <h3 className="font-bold text-lg">Contact</h3>
+            <h3 className="font-bold text-lg">{chrome.contact}</h3>
             <a
               href="mailto:admin@pakish.org"
               className="opacity-60 hover:opacity-100 transition-opacity"
+              dir="ltr"
             >
               admin@pakish.org
             </a>
@@ -115,11 +125,12 @@ export const FooterSection = ({ locale = "en" }: { locale?: Locale }) => {
               className="opacity-60 hover:opacity-100 transition-opacity"
               target="_blank"
               rel="noopener noreferrer"
+              dir="ltr"
             >
               +92 300 8222456
             </a>
             <div className="pt-2">
-              <h3 className="font-bold text-lg mb-2">Social</h3>
+              <h3 className="font-bold text-lg mb-2">{chrome.social}</h3>
               {socialLinks.map(({ href, label }) => (
                 <a
                   key={label}
@@ -139,7 +150,7 @@ export const FooterSection = ({ locale = "en" }: { locale?: Locale }) => {
         <Separator className="my-6" />
         <section>
           <h3>
-            &copy; {new Date().getFullYear()} Pakish.ORG. All rights reserved.
+            &copy; {new Date().getFullYear()} <span dir="ltr">Pakish.ORG</span>. {chrome.rights}
           </h3>
         </section>
       </div>

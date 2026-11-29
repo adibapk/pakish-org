@@ -24,6 +24,8 @@ import {
   type QrPaymentMethod,
 } from "@/lib/payment-methods";
 import { cn } from "@/lib/utils";
+import { localizePath, type Locale } from "@/lib/i18n/config";
+import { PAYMENT_COPY, type PaymentCopy } from "@/lib/i18n/payment";
 import {
   Banknote,
   CheckCircle,
@@ -38,7 +40,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { trackEvent } from "@/lib/analytics";
 
-function CopyButton({ value, label }: { value: string; label: string }) {
+function CopyButton({ value, label, copy }: { value: string; label: string; copy: PaymentCopy }) {
   const [copied, setCopied] = useState(false);
 
   async function handleCopy() {
@@ -57,19 +59,19 @@ function CopyButton({ value, label }: { value: string; label: string }) {
       type="button"
       onClick={handleCopy}
       className="inline-flex shrink-0 items-center gap-1 rounded-md bg-primary/10 px-2 py-1 text-xs font-semibold text-primary transition-colors hover:bg-primary/20"
-      aria-label={`Copy ${label}: ${value}`}
+      aria-label={`${copy.copyAria} ${label}: ${value}`}
     >
       {copied ? (
         <CheckCircle className="size-3" aria-hidden="true" />
       ) : (
         <Copy className="size-3" aria-hidden="true" />
       )}
-      {copied ? "Copied" : "Copy"}
+      {copied ? copy.copied : copy.copy}
     </button>
   );
 }
 
-function PaymentDetailRow({ field }: { field: PaymentField }) {
+function PaymentDetailRow({ field, copy }: { field: PaymentField; copy: PaymentCopy }) {
   const showCopy = field.copyable !== false;
 
   return (
@@ -89,13 +91,13 @@ function PaymentDetailRow({ field }: { field: PaymentField }) {
           "break-all text-sm font-semibold leading-snug text-foreground",
           showCopy && "font-mono"
         )}
-        dir="ltr"
+        dir={showCopy ? "ltr" : undefined}
       >
         {field.value}
       </span>
       {showCopy && (
         <div className="min-[400px]:justify-self-end min-[400px]:pt-0.5">
-          <CopyButton value={field.value} label={field.label} />
+          <CopyButton value={field.value} label={field.label} copy={copy} />
         </div>
       )}
     </div>
@@ -112,7 +114,26 @@ function methodIcon(id: string) {
   return <Globe className="size-6 text-primary" aria-hidden="true" />;
 }
 
-function PaymentMethodCard({ method }: { method: QrPaymentMethod }) {
+function PaymentMethodCard({ method: source, copy }: { method: QrPaymentMethod; copy: PaymentCopy }) {
+  const tr = copy.methods[source.id];
+  const method = tr
+    ? {
+        ...source,
+        title: tr.title,
+        badge: tr.badge,
+        description: tr.description,
+        note: tr.note,
+        qrCaption: tr.qrCaption,
+        qrImageAlt: tr.qrAlt,
+        qrDownloadAriaLabel: tr.downloadAria,
+        fields: source.fields.map((field) => ({
+          ...field,
+          label: tr.labels[field.label] ?? field.label,
+          // Account titles, numbers and codes never change; only explanatory values do.
+          value: field.copyable === false ? (tr.values?.[field.value] ?? field.value) : field.value,
+        })),
+      }
+    : source;
   return (
     <Card className="flex h-full flex-col">
       <CardHeader className="space-y-3">
@@ -137,18 +158,18 @@ function PaymentMethodCard({ method }: { method: QrPaymentMethod }) {
       <CardContent className="flex flex-1 flex-col gap-4">
         <div>
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Payment details
+            {copy.paymentDetails}
           </p>
           <div className="space-y-2">
             {method.fields.map((field) => (
-              <PaymentDetailRow key={field.label} field={field} />
+              <PaymentDetailRow key={field.label} field={field} copy={copy} />
             ))}
           </div>
         </div>
 
         <div className="mt-auto border-t border-secondary pt-4">
           <p className="mb-2 text-center text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-            Scan to pay
+            {copy.scanToPay}
           </p>
           <div className="mx-auto flex w-full max-w-[236px] flex-col items-center">
             <div className="w-full rounded-xl border border-secondary p-2">
@@ -175,7 +196,7 @@ function PaymentMethodCard({ method }: { method: QrPaymentMethod }) {
               className="mt-1 inline-flex min-h-9 w-full items-center justify-center gap-1.5 rounded-lg border border-secondary bg-secondary/40 px-3 py-2 text-xs font-semibold text-foreground transition-colors hover:bg-secondary"
             >
               <Download className="size-3.5" aria-hidden="true" />
-              Download QR
+              {copy.downloadQr}
             </a>
           </div>
         </div>
@@ -188,7 +209,9 @@ function PaymentMethodCard({ method }: { method: QrPaymentMethod }) {
   );
 }
 
-export function PaymentMethodsContent() {
+export function PaymentMethodsContent({ locale = "en" }: { locale?: Locale }) {
+  const copy = PAYMENT_COPY[locale];
+  const lp = (path: string) => localizePath(path, locale);
   const whatsappUrl = buildPaymentWhatsAppUrl();
   const payoneerConfirmUrl = buildPaymentWhatsAppUrl(
     "Hello Pakish Institute, I have paid my course fee through Payoneer. Student name: ____. Course: ____. Payoneer Transaction ID: ____."
@@ -207,23 +230,23 @@ export function PaymentMethodsContent() {
       <section className="container py-16 sm:py-20">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-2 text-lg tracking-wider text-primary">
-            Admission &amp; Fees
+            {copy.eyebrow}
           </p>
           <h1 className="text-3xl font-bold md:text-5xl">
-            Course Fee Payment Methods
+            {copy.h1}
           </h1>
           <p className="mt-5 text-lg text-muted-foreground">
-            This page is for <strong className="text-foreground">Pakish Institute course fee payments only</strong>.
-            Choose a method below, then share your payment confirmation so we can verify admission.
+            {copy.introLead}<strong className="text-foreground">{copy.introStrong}</strong>
+            {copy.introTail}
           </p>
           <div className="mt-8 flex flex-wrap justify-center gap-3">
             <Button asChild>
               <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                Confirm payment on WhatsApp
+                {copy.confirmWhatsapp}
               </a>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/admission">Apply for admission</Link>
+              <Link href={lp("/admission")}>{copy.apply}</Link>
             </Button>
           </div>
         </div>
@@ -233,10 +256,7 @@ export function PaymentMethodsContent() {
       <section className="border-y border-primary/20 bg-primary/5 py-5">
         <div className="container mx-auto max-w-3xl px-4 text-sm text-muted-foreground">
           <p>
-            <strong className="text-primary">For students:</strong> Use any
-            verified method below for course fees. After paying, share your
-            screenshot so the team can verify and confirm your admission.
-            Uploading proof is not payment verification.
+            <strong className="text-primary">{copy.tipLabel}</strong> {copy.tip}
           </p>
         </div>
       </section>
@@ -253,30 +273,31 @@ export function PaymentMethodsContent() {
             id="payment-policy-heading"
             className="text-xl font-bold text-foreground sm:text-2xl"
           >
-            Read before you pay
+            {copy.policyTitle}
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-muted-foreground sm:text-base">
-            Pay only after you have a dated written fee offer from Pakish staff
-            that states your exact amount, course or session details, and policy
-            version <strong className="text-foreground">{POLICY_VERSION}</strong>.
-            Public QR codes and account details below are informational channels—not
-            an invoice by themselves.
+            {copy.policyBefore}
+            <strong className="text-foreground" dir="ltr">{POLICY_VERSION}</strong>
+            {copy.policyAfter}
           </p>
           <p className="mt-4 text-sm leading-relaxed text-foreground sm:text-base">
-            {NO_CHANGE_OF_MIND_CORE}
+            {locale === "en" ? NO_CHANGE_OF_MIND_CORE : copy.noChangeOfMind}
           </p>
+          {copy.englishBinding && (
+            <p className="mt-3 text-xs leading-relaxed text-muted-foreground">{copy.englishBinding}</p>
+          )}
           <p className="mt-4 flex flex-wrap gap-x-4 gap-y-2 text-sm font-semibold">
-            <Link href={TERMS_PATH} className="text-primary hover:underline">
-              Terms of Training
+            <Link href={lp(TERMS_PATH)} className="text-primary hover:underline">
+              {copy.terms}
             </Link>
             <Link
-              href={REFUND_POLICY_PATH}
+              href={lp(REFUND_POLICY_PATH)}
               className="text-primary hover:underline"
             >
-              Payment &amp; Cancellation Policy
+              {copy.refund}
             </Link>
             <Link href="/help/students" className="text-primary hover:underline">
-              Student Guide
+              {copy.studentGuide}
             </Link>
           </p>
         </div>
@@ -294,12 +315,10 @@ export function PaymentMethodsContent() {
             id="payment-methods-heading"
             className="text-3xl font-bold md:text-4xl"
           >
-            Choose Your Payment Method
+            {copy.channelsTitle}
           </h2>
           <p className="mx-auto mt-3 max-w-xl text-muted-foreground">
-            Use these verified channels for your Pakish Institute course fees.
-            Bank transfer and JazzCash are typically the fastest options in
-            Pakistan.
+            {copy.channelsIntro}
           </p>
         </div>
 
@@ -308,7 +327,7 @@ export function PaymentMethodsContent() {
           data-testid="qr-payment-methods-grid"
         >
           {QR_PAYMENT_METHODS.map((method) => (
-            <PaymentMethodCard key={method.id} method={method} />
+            <PaymentMethodCard key={method.id} method={method} copy={copy} />
           ))}
         </div>
 
@@ -328,21 +347,19 @@ export function PaymentMethodsContent() {
                   </div>
                   <div>
                     <CardTitle id="payoneer-heading" className="text-xl md:text-2xl">
-                      Payoneer International Payment
+                      {copy.payoneer.title}
                     </CardTitle>
                     <CardDescription className="mt-2 max-w-3xl text-sm leading-relaxed">
-                      Pay through your existing Payoneer account or ask Pakish
-                      Institute to issue a secure payment request for your
-                      course fee.
+                      {copy.payoneer.description}
                     </CardDescription>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">
                   <span className="rounded-full bg-primary px-2.5 py-1 text-xs font-bold text-primary-foreground">
-                    International
+                    {copy.payoneer.international}
                   </span>
                   <span className="rounded-full border border-secondary bg-secondary/50 px-2.5 py-1 text-xs font-bold">
-                    Manual Verification
+                    {copy.payoneer.manual}
                   </span>
                 </div>
               </div>
@@ -351,41 +368,43 @@ export function PaymentMethodsContent() {
               <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 <article className="rounded-xl border border-secondary bg-card/80 p-4 sm:p-5">
                   <h3 className="mb-3 text-base font-bold">
-                    Send from your Payoneer account
+                    {copy.payoneer.sendTitle}
                   </h3>
                   <div className="space-y-2">
                     <PaymentDetailRow
+                      copy={copy}
                       field={{
-                        label: "Recipient email",
+                        label: copy.payoneer.recipientEmail,
                         value: PAYONEER.recipientEmail,
                       }}
                     />
                     <PaymentDetailRow
+                      copy={copy}
                       field={{
-                        label: "Payment path",
+                        label: copy.payoneer.paymentPath,
                         value: PAYONEER.paymentPath,
                         copyable: false,
                       }}
                     />
                     <PaymentDetailRow
+                      copy={copy}
                       field={{
-                        label: "Reference",
-                        value: PAYONEER.referenceHint,
+                        label: copy.payoneer.reference,
+                        value: copy.payoneer.referenceHint,
                         copyable: false,
                       }}
                     />
                     <PaymentDetailRow
+                      copy={copy}
                       field={{
-                        label: "Confirmation",
-                        value: PAYONEER.confirmationHint,
+                        label: copy.payoneer.confirmation,
+                        value: copy.payoneer.confirmationHint,
                         copyable: false,
                       }}
                     />
                   </div>
                   <p className="mt-3 text-xs leading-relaxed text-muted-foreground">
-                    Before confirming, verify the recipient details shown by
-                    Payoneer. This option is available only when your Payoneer
-                    account supports payments to another Payoneer account.
+                    {copy.payoneer.verifyNote}
                   </p>
                   <Button asChild className="mt-4 w-full">
                     <a
@@ -393,18 +412,17 @@ export function PaymentMethodsContent() {
                       target="_blank"
                       rel="noopener noreferrer"
                     >
-                      Send payment confirmation on WhatsApp
+                      {copy.payoneer.confirmCta}
                     </a>
                   </Button>
                 </article>
 
                 <article className="flex flex-col rounded-xl border border-secondary bg-card/80 p-4 sm:p-5">
                   <h3 className="mb-3 text-base font-bold">
-                    Ask for a secure Payoneer request
+                    {copy.payoneer.requestTitle}
                   </h3>
                   <p className="text-sm leading-relaxed text-muted-foreground">
-                    Send your student name, course, amount, currency, and payer
-                    email. We will issue a fee-specific Payoneer payment request.
+                    {copy.payoneer.requestText}
                   </p>
                   <div className="mt-auto space-y-3 pt-5">
                     <Button asChild className="w-full">
@@ -413,7 +431,7 @@ export function PaymentMethodsContent() {
                         target="_blank"
                         rel="noopener noreferrer"
                       >
-                        Request via WhatsApp
+                        {copy.payoneer.requestCta}
                       </a>
                     </Button>
                     <Button asChild variant="outline" className="w-full">
@@ -422,16 +440,14 @@ export function PaymentMethodsContent() {
                           "Payoneer payment request — course fee"
                         )}`}
                       >
-                        Email {PAYMENT_CONFIRMATION.emailPreferred}
+                        {copy.payoneer.email} <span dir="ltr" className="ms-1">{PAYMENT_CONFIRMATION.emailPreferred}</span>
                       </a>
                     </Button>
                   </div>
                 </article>
               </div>
               <p className="mt-5 rounded-xl border border-secondary bg-secondary/40 px-4 py-3 text-sm leading-relaxed text-muted-foreground">
-                Payoneer payments are manually verified. Please provide the
-                Transaction ID and receipt. Admission is confirmed after
-                verification.
+                {copy.payoneer.manualNote}
               </p>
             </CardContent>
           </Card>
@@ -451,15 +467,14 @@ export function PaymentMethodsContent() {
               id="how-to-pay-heading"
               className="text-2xl font-bold md:text-3xl"
             >
-              Student Payment Instructions
+              {copy.stepsTitle}
             </h2>
             <p className="mt-3 text-muted-foreground">
-              Pay only after staff confirms your fee. Proof upload is not
-              automatic verification.
+              {copy.stepsIntro}
             </p>
           </div>
           <ol className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STUDENT_PAYMENT_STEPS.map((item) => (
+            {STUDENT_PAYMENT_STEPS.map((step, index) => ({ ...step, ...copy.steps[index] })).map((item) => (
               <li
                 key={item.step}
                 className="rounded-xl border border-secondary bg-card p-5"
@@ -490,24 +505,24 @@ export function PaymentMethodsContent() {
               id="confirmation-heading"
               className="text-2xl font-bold md:text-3xl"
             >
-              Payment Confirmation
+              {copy.confirmationTitle}
             </h2>
             <p className="mt-3 text-muted-foreground">
-              After paying your course fee, share the payment screenshot with our
-              team. We will verify and confirm your admission.
+              {copy.confirmationIntro}
             </p>
 
             <div className="mt-8 space-y-5">
               <div>
                 <div className="mb-1 flex items-center gap-2 font-bold">
                   <MessageCircle className="size-5 text-primary" aria-hidden="true" />
-                  WhatsApp (primary)
+                  {copy.whatsappPrimary}
                 </div>
                 <a
                   href={whatsappUrl}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="text-lg font-semibold text-primary hover:underline"
+                  dir="ltr"
                 >
                   {PAYMENT_CONFIRMATION.whatsappDisplay}
                 </a>
@@ -516,16 +531,16 @@ export function PaymentMethodsContent() {
               <div>
                 <div className="mb-1 flex items-center gap-2 font-bold">
                   <Mail className="size-5 text-primary" aria-hidden="true" />
-                  Email
+                  {copy.email}
                 </div>
-                <p className="text-sm text-muted-foreground">Preferred:</p>
+                <p className="text-sm text-muted-foreground">{copy.preferred}</p>
                 <a
                   href={`mailto:${PAYMENT_CONFIRMATION.emailPreferred}`}
                   className="font-semibold text-primary hover:underline"
                 >
                   {PAYMENT_CONFIRMATION.emailPreferred}
                 </a>
-                <p className="mt-2 text-sm text-muted-foreground">Alternative:</p>
+                <p className="mt-2 text-sm text-muted-foreground">{copy.alternative}</p>
                 <a
                   href={`mailto:${PAYMENT_CONFIRMATION.emailAlternative}`}
                   className="font-semibold text-primary hover:underline"
@@ -538,11 +553,11 @@ export function PaymentMethodsContent() {
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Button asChild>
                 <a href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                  Send screenshot on WhatsApp
+                  {copy.sendScreenshot}
                 </a>
               </Button>
               <Button asChild variant="outline">
-                <Link href="/admission">Back to admission form</Link>
+                <Link href={lp("/admission")}>{copy.backToAdmission}</Link>
               </Button>
             </div>
           </div>

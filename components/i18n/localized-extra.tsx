@@ -146,7 +146,16 @@ export function LocalizedWomensEmpowermentPage({ locale }: { locale: L }) {
           <ul className="list-disc space-y-2 ps-6">
             {copy.eligibility.map((item) => <li key={item}>{item}</li>)}
           </ul>
-          <Button asChild variant="outline"><Link href={FEE_SUPPORT_ADMISSION_PATH}>{copy.feeSupportCta}</Link></Button>
+          <p className="text-sm text-muted-foreground">{copy.feeSupportFormNote}</p>
+          <div className="flex flex-wrap gap-3">
+            <Button asChild variant="outline"><Link href={FEE_SUPPORT_ADMISSION_PATH} hrefLang="en-PK">{copy.feeSupportCta} ({locale === "ur" ? "انگریزی فارم" : "English form"})</Link></Button>
+            <Button asChild variant="ghost">
+              <a href={COUNSELLING_WHATSAPP_URL} target="_blank" rel="noopener noreferrer">
+                <MessageCircle className="me-2 size-4" aria-hidden="true" />
+                WhatsApp
+              </a>
+            </Button>
+          </div>
         </section>
       </article>
     </LocaleShell>

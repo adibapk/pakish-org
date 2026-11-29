@@ -258,7 +258,7 @@ export function CourseAdmissionForm({
   }
 
   if (submitted) {
-    return <AdmissionNextSteps request={submitted} />;
+    return <AdmissionNextSteps request={submitted} locale={locale} />;
   }
 
   return (

@@ -10,11 +10,11 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import {
-  ADMISSION_NEXT_STEPS,
-  ADMISSION_PAGE_COPY,
   buildAdmissionWhatsAppUrl,
   type AdmissionRequestPayload,
 } from "@/lib/admission";
+import { localizePath, type Locale } from "@/lib/i18n/config";
+import { ADMISSION_NEXT_STEPS_COPY } from "@/lib/i18n/next-steps";
 import { trackEvent } from "@/lib/analytics";
 import { PAYMENT_CONFIRMATION } from "@/lib/payment-methods";
 import { CheckCircle2, Mail, MessageCircle } from "lucide-react";
@@ -22,9 +22,12 @@ import Link from "next/link";
 
 interface AdmissionNextStepsProps {
   request: AdmissionRequestPayload;
+  locale?: Locale;
 }
 
-export function AdmissionNextSteps({ request }: AdmissionNextStepsProps) {
+export function AdmissionNextSteps({ request, locale = "en" }: AdmissionNextStepsProps) {
+  const t = ADMISSION_NEXT_STEPS_COPY[locale];
+  const lp = (path: string) => localizePath(path, locale);
   const whatsappHref = buildAdmissionWhatsAppUrl(request);
   const emailHref = `mailto:${PAYMENT_CONFIRMATION.emailPreferred}`;
 
@@ -36,37 +39,33 @@ export function AdmissionNextSteps({ request }: AdmissionNextStepsProps) {
             <CheckCircle2 className="size-8" />
           </div>
           <p className="mb-2 text-lg tracking-wider text-primary">
-            Application received
+            {t.received}
           </p>
           <h1 className="text-3xl font-bold md:text-4xl">
-            What happens next
+            {t.h1}
           </h1>
           <p className="mt-3 text-muted-foreground">
-            Thank you, {request.fullName}. Your admission request for{" "}
+            {t.thanksLead(request.fullName)}
             <span className="font-medium text-foreground">
               {request.courseTitle}
-            </span>{" "}
-            is saved (status: {request.leadStatus}). This is not yet an accepted
-            seat, fee invoice, verified payment, or Academy enrollment.
+            </span>
+            {t.statusNote(request.leadStatus)}
           </p>
           <p className="mt-3 rounded-lg border border-secondary bg-muted/40 px-4 py-3 text-sm font-medium text-foreground">
-            Lead reference: {request.clientRequestId}
+            {t.leadReference} <span dir="ltr">{request.clientRequestId}</span>
           </p>
           <p className="mt-3 text-sm text-muted-foreground">
-            {ADMISSION_PAGE_COPY.noInviteNote}
+            {t.noInviteNote}
           </p>
         </div>
 
         <Card className="border-secondary">
           <CardHeader>
-            <CardTitle>Review before payment</CardTitle>
-            <CardDescription>
-              Our team contacts you first. Pay only after the fee and
-              instructions are confirmed.
-            </CardDescription>
+            <CardTitle>{t.reviewTitle}</CardTitle>
+            <CardDescription>{t.reviewDescription}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
-            {ADMISSION_NEXT_STEPS.map((item) => (
+            {t.steps.map((item) => (
               <div
                 key={item.step}
                 className="flex gap-4 rounded-xl border border-secondary bg-muted/30 p-4"
@@ -76,7 +75,7 @@ export function AdmissionNextSteps({ request }: AdmissionNextStepsProps) {
                 </div>
                 <div className="pt-1">
                   <p className="font-medium text-foreground">{item.title}</p>
-                  {"detail" in item && item.detail ? (
+                  {item.detail ? (
                     <p className="mt-1 text-sm text-muted-foreground">
                       {item.detail}
                     </p>
@@ -100,42 +99,40 @@ export function AdmissionNextSteps({ request }: AdmissionNextStepsProps) {
                 })
               }
             >
-              <MessageCircle className="mr-2 size-4" />
-              Message us on WhatsApp
+              <MessageCircle className="me-2 size-4" aria-hidden="true" />
+              {t.whatsappCta}
             </a>
           </Button>
           <Button asChild variant="outline" size="lg">
-            <Link href="/help/students">Read the Student Guide</Link>
+            <Link href="/help/students">{t.studentGuide}</Link>
           </Button>
         </div>
 
         <Card className="border-secondary">
           <CardHeader>
-            <CardTitle className="text-xl">Payment methods (informational)</CardTitle>
-            <CardDescription>
-              {ADMISSION_PAGE_COPY.paymentConfirmNote}
-            </CardDescription>
+            <CardTitle className="text-xl">{t.paymentTitle}</CardTitle>
+            <CardDescription>{t.paymentConfirmNote}</CardDescription>
           </CardHeader>
           <CardContent className="space-y-4">
             <p className="text-sm leading-relaxed text-muted-foreground">
-              {ADMISSION_PAGE_COPY.policyRequestNote}{" "}
+              {t.policyRequestNote}{" "}
               <Link
-                href="/terms"
+                href={lp("/terms")}
                 className="font-medium text-primary hover:underline"
               >
-                Terms
+                {t.terms}
               </Link>
               {" · "}
               <Link
-                href="/refund-policy"
+                href={lp("/refund-policy")}
                 className="font-medium text-primary hover:underline"
               >
-                Payment &amp; Cancellation
+                {t.refund}
               </Link>
             </p>
             <Button asChild variant="outline">
               <Link
-                href="/payment-methods"
+                href={lp("/payment-methods")}
                 onClick={() =>
                   trackEvent("payment_page_visited", {
                     request_id: request.clientRequestId,
@@ -143,7 +140,7 @@ export function AdmissionNextSteps({ request }: AdmissionNextStepsProps) {
                   })
                 }
               >
-                View payment methods
+                {t.viewPaymentMethods}
               </Link>
             </Button>
             <div className="flex flex-col gap-3 sm:flex-row">
@@ -153,49 +150,43 @@ export function AdmissionNextSteps({ request }: AdmissionNextStepsProps) {
                   target="_blank"
                   rel="noopener noreferrer"
                 >
-                  <MessageCircle className="mr-2 size-4" />
-                  WhatsApp: {PAYMENT_CONFIRMATION.whatsappDisplay}
+                  <MessageCircle className="me-2 size-4" aria-hidden="true" />
+                  WhatsApp: <span dir="ltr" className="ms-1">{PAYMENT_CONFIRMATION.whatsappDisplay}</span>
                 </a>
               </Button>
               <Button asChild variant="outline" className="justify-start">
                 <a href={emailHref}>
-                  <Mail className="mr-2 size-4" />
-                  Email: {PAYMENT_CONFIRMATION.emailPreferred}
+                  <Mail className="me-2 size-4" aria-hidden="true" />
+                  {t.emailLabel}: <span dir="ltr" className="ms-1">{PAYMENT_CONFIRMATION.emailPreferred}</span>
                 </a>
               </Button>
             </div>
             <p className="text-sm text-muted-foreground">
-              After staff confirms your fee, include your name, course, amount,
-              transaction reference, and request ID ({request.clientRequestId})
-              with any screenshot.
+              {t.proofInstructions(request.clientRequestId)}
             </p>
           </CardContent>
         </Card>
 
         <Card className="border-dashed border-secondary">
           <CardHeader>
-            <CardTitle className="text-lg">
-              Optional: payment proof after fee confirmation
-            </CardTitle>
-            <CardDescription>
-              Use this only when our team has confirmed your amount and asked
-              you to pay. Uploading proof does not verify payment or enroll you.
-            </CardDescription>
+            <CardTitle className="text-lg">{t.proofCardTitle}</CardTitle>
+            <CardDescription>{t.proofCardDescription}</CardDescription>
           </CardHeader>
           <CardContent>
             <PaymentProofForm
               requestId={request.clientRequestId}
               courseTitle={request.courseTitle}
+              copy={t.proof}
             />
           </CardContent>
         </Card>
 
         <div className="text-center space-y-2">
           <Button asChild variant="ghost">
-            <Link href="/courses">Browse more courses</Link>
+            <Link href={lp("/courses")}>{t.browseCourses}</Link>
           </Button>
           <p className="text-xs text-muted-foreground">
-            {ADMISSION_PAGE_COPY.academyAccessNote}
+            {t.academyAccessNote}
           </p>
         </div>
       </div>

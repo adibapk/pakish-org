@@ -478,3 +478,91 @@ export const SITE_COPY: Record<Locale, SiteCopy> = {
     },
   },
 };
+
+/** Site chrome (footer, theme toggle, menu) labels. */
+export interface ChromeCopy {
+  quickLinks: string;
+  contact: string;
+  social: string;
+  authorizedPartner: string;
+  infrastructurePartner: string;
+  rights: string;
+  dark: string;
+  light: string;
+  toggleTheme: string;
+  openMenu: string;
+  languageNav: string;
+  links: {
+    courses: string;
+    admission: string;
+    help: string;
+    studentGuide: string;
+    payment: string;
+    womensEmpowerment: string;
+    academy: string;
+    insights: string;
+    privacy: string;
+    agents: string;
+    terms: string;
+    refund: string;
+    contact: string;
+    faq: string;
+  };
+}
+
+export const CHROME_COPY: Record<Locale, ChromeCopy> = {
+  en: {
+    quickLinks: "Quick Links",
+    contact: "Contact",
+    social: "Social",
+    authorizedPartner: "Authorized Partner",
+    infrastructurePartner: "Primary Infrastructure Partner",
+    rights: "All rights reserved.",
+    dark: "Dark",
+    light: "Light",
+    toggleTheme: "Toggle theme",
+    openMenu: "Open menu",
+    languageNav: "Language",
+    links: {
+      courses: "Courses", admission: "Admission", help: "Help", studentGuide: "Student Guide", payment: "Payment Methods",
+      womensEmpowerment: "Women's Empowerment", academy: "Academy Login", insights: "Insights", privacy: "Privacy",
+      agents: "AI Agents & A2A", terms: "Terms", refund: "Payment & Cancellation", contact: "Contact", faq: "FAQ",
+    },
+  },
+  rur: {
+    quickLinks: "Ahem links",
+    contact: "Rabta",
+    social: "Social media",
+    authorizedPartner: "Mujaz partner",
+    infrastructurePartner: "Bunyadi infrastructure partner",
+    rights: "Jumla huqooq mehfooz hain.",
+    dark: "Dark",
+    light: "Light",
+    toggleTheme: "Dark ya light mode badlein",
+    openMenu: "Menu kholein",
+    languageNav: "Zaban",
+    links: {
+      courses: "Courses", admission: "Admission", help: "Madad", studentGuide: "Student Guide (English)", payment: "Payment ke tareeqe",
+      womensEmpowerment: "Women's Empowerment", academy: "Academy login", insights: "Mazameen (Insights)", privacy: "Privacy (English)",
+      agents: "AI Agents aur A2A (English)", terms: "Terms", refund: "Payment aur Cancellation", contact: "Rabta", faq: "Aam sawalaat",
+    },
+  },
+  ur: {
+    quickLinks: "اہم لنکس",
+    contact: "رابطہ",
+    social: "سوشل میڈیا",
+    authorizedPartner: "مجاز شراکت دار",
+    infrastructurePartner: "بنیادی انفراسٹرکچر پارٹنر",
+    rights: "جملہ حقوق محفوظ ہیں۔",
+    dark: "ڈارک",
+    light: "لائٹ",
+    toggleTheme: "ڈارک یا لائٹ موڈ بدلیں",
+    openMenu: "مینو کھولیں",
+    languageNav: "زبان",
+    links: {
+      courses: "کورسز", admission: "داخلہ", help: "مدد", studentGuide: "طلبہ کی رہنمائی (انگریزی)", payment: "ادائیگی کے طریقے",
+      womensEmpowerment: "خواتین کو بااختیار بنانا", academy: "اکیڈمی لاگ اِن", insights: "مضامین", privacy: "رازداری (انگریزی)",
+      agents: "اے آئی ایجنٹس اور A2A (انگریزی)", terms: "شرائط", refund: "ادائیگی اور منسوخی", contact: "رابطہ", faq: "عام سوالات",
+    },
+  },
+};

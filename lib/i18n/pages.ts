@@ -26,6 +26,8 @@ export interface WomensEmpowermentCopy {
   feeSupportIntro: string;
   eligibility: string[];
   feeSupportCta: string;
+  /** The detailed fee-support form stays in English so staff review identical answers. */
+  feeSupportFormNote: string;
 }
 
 export interface HelpCopy {
@@ -70,6 +72,7 @@ export const WE_COPY: Record<L, WomensEmpowermentCopy> = {
       "Aap maanti hain ke manzoor shuda support sirf course fees par laagu hai, jaisa admissions team tasdeeq kare.",
     ],
     feeSupportCta: "Fees support ke jaize ki darkhwast karein",
+    feeSupportFormNote: "Fees support ka tafseeli form abhi English mein hai. Aap jawab Roman Urdu ya Urdu mein bhi likh sakti hain. Form bharne mein madad chahiye to WhatsApp par muft counselling lein.",
   },
   ur: {
     metaTitle: "خواتین کے لیے ڈیجیٹل مہارتیں اور بااختیاری پروگرام، کراچی | پاکش انسٹیٹیوٹ",
@@ -94,6 +97,7 @@ export const WE_COPY: Record<L, WomensEmpowermentCopy> = {
       "آپ مانتی ہیں کہ منظور شدہ معاونت صرف کورس فیس پر لاگو ہوتی ہے، جیسا کہ داخلہ ٹیم تصدیق کرے۔",
     ],
     feeSupportCta: "فیس معاونت کے جائزے کی درخواست کریں",
+    feeSupportFormNote: "فیس معاونت کا تفصیلی فارم ابھی انگریزی میں ہے۔ آپ جوابات اردو یا رومن اردو میں بھی لکھ سکتی ہیں۔ فارم پُر کرنے میں مدد چاہیے تو واٹس ایپ پر مفت مشاورت لیں۔",
   },
 };
 

@@ -27,7 +27,7 @@ import {
 import { ToggleTheme } from "./toogle-theme";
 import { LanguageSwitcher } from "./language-switcher";
 import { localizePath, parseLocalePath } from "@/lib/i18n/config";
-import { SITE_COPY } from "@/lib/i18n/content";
+import { CHROME_COPY, SITE_COPY } from "@/lib/i18n/content";
 import { getLocalizedNav } from "@/lib/i18n/nav";
 import { cn } from "@/lib/utils";
 import { ACADEMY_LOGIN_URL } from "@/lib/academy";
@@ -206,7 +206,7 @@ export const Navbar = () => {
           <Button asChild size="sm" className={cn("h-9 px-3 text-sm font-semibold", locale === "ur" && "font-urdu")}>
             <Link href={localizePath("/admission", locale)}>{navCopy.apply}</Link>
           </Button>
-          <ToggleTheme />
+          <ToggleTheme locale={locale} />
           <div className="lg:hidden">
             <Sheet open={isOpen} onOpenChange={setIsOpen}>
               <SheetTrigger asChild>
@@ -214,7 +214,7 @@ export const Navbar = () => {
                   variant="ghost"
                   size="icon"
                   className="size-10"
-                  aria-label="Open menu"
+                  aria-label={CHROME_COPY[locale].openMenu}
                   data-testid="mobile-menu-trigger"
                 >
                   <Menu className="size-5" />
@@ -329,7 +329,7 @@ export const Navbar = () => {
                 </div>
 
                 <SheetFooter className="flex-col items-start border-t border-secondary pt-4 sm:flex-col">
-                  <ToggleTheme />
+                  <ToggleTheme locale={locale} />
                 </SheetFooter>
               </SheetContent>
             </Sheet>
