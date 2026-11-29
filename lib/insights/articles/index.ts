@@ -6,6 +6,7 @@ import { sairaOsamaArticle } from "./saira-osama";
 import { sehatKahaniArticle } from "./sehat-kahani";
 import { websiteHandoverArticle } from "./how-to-hand-over-a-client-website";
 import { enquiryToInvoiceArticle } from "./from-customer-enquiry-to-invoice";
+import { qatarDomainEligibilityArticle } from "./qatar-domain-eligibility-before-launch";
 import type { InsightArticle } from "../types";
 
 export const insightArticles: InsightArticle[] = [
@@ -17,4 +18,5 @@ export const insightArticles: InsightArticle[] = [
   domainInfrastructureArticle,
   websiteHandoverArticle,
   enquiryToInvoiceArticle,
+  qatarDomainEligibilityArticle,
 ];
