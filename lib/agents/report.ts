@@ -97,6 +97,9 @@ export async function weeklyReportAlreadySent(weekKey: string): Promise<boolean>
   }
 }
 
+/** Owner decision (2026-11-30): weekly agent reports go to the admin inbox. */
+export const AGENT_REPORT_DEFAULT_TO = "admin@pakish.org";
+
 export async function sendWeeklyAgentReport(now = new Date(), options?: { force?: boolean }) {
   const { week, month, weekKey } = await compileWeeklyReport(now);
   if (!options?.force && (await weeklyReportAlreadySent(weekKey))) {
@@ -104,11 +107,7 @@ export async function sendWeeklyAgentReport(now = new Date(), options?: { force?
   }
 
   const apiKey = process.env.RESEND_API_KEY?.trim();
-  const to =
-    process.env.AGENT_REPORT_TO?.trim() ||
-    process.env.ADMISSION_NOTIFY_TO?.trim() ||
-    process.env.BILLING_EMAIL?.trim() ||
-    "billing@pakish.org";
+  const to = process.env.AGENT_REPORT_TO?.trim() || AGENT_REPORT_DEFAULT_TO;
   const from = process.env.RESEND_FROM_EMAIL?.trim() || "Pakish Institute <onboarding@resend.dev>";
 
   let sent = false;
