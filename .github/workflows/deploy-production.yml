@@ -13,13 +13,16 @@ concurrency:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    environment: production
+    env:
+      PAKISH_SG_SSH_KEY: ${{ secrets.PAKISH_SG_SSH_KEY }}
     steps:
       - name: Deploy to pakish-sg
         uses: appleboy/ssh-action@v1.2.0
         with:
           host: 129.150.34.133
           username: opc
-          key: ${{ secrets.PAKISH_SG_SSH_KEY }}
+          key: ${{ env.PAKISH_SG_SSH_KEY }}
           script_stop: true
           command_timeout: 30m
           script: |
