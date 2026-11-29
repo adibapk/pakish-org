@@ -49,6 +49,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     lastModified: new Date(article.updatedAt),
     changeFrequency: "monthly",
     priority: 0.7,
+    ...withAlternates(`/insights/${article.slug}`),
   }));
 
   return [...staticEntries, ...courseEntries, ...localizedEntries, ...insightEntries];

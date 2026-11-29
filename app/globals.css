@@ -386,6 +386,13 @@ html {
   line-height: 2;
 }
 
+/* Tailwind text-size utilities set a Latin line-height; Nastaliq needs more room. */
+.font-urdu .text-base,
+.font-urdu .text-lg,
+.font-urdu .text-xl {
+  line-height: 2.2;
+}
+
 .font-urdu button[role="combobox"],
 .font-urdu input,
 .font-urdu select {

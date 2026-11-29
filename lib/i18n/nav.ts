@@ -72,14 +72,14 @@ export function getLocalizedNav(locale: Locale) {
 
   const primary: LocalizedNavLink[] = [
     { href: lp("/womens-empowerment"), label: copy.womensEmpowerment },
-    { href: "/insights", label: copy.insights },
+    { href: lp("/insights"), label: copy.insights },
     { href: ACADEMY_LOGIN_URL, label: copy.academy, external: true },
   ];
 
   const support: LocalizedNavLink[] = [
     { href: lp("/admission"), label: copy.apply },
     { href: lp("/help"), label: labels.help },
-    { href: "/payment-methods", label: labels.payment },
+    { href: lp("/payment-methods"), label: labels.payment },
     { href: lp("/terms"), label: labels.terms },
     { href: lp("/refund-policy"), label: labels.refund },
     { href: `${lp("/")}#faq`, label: labels.faq },

@@ -5,6 +5,7 @@
  */
 
 import { getCourseSlugs } from "@/lib/courses";
+import { insightArticles } from "@/lib/insights/articles";
 
 export type Locale = "en" | "rur" | "ur";
 
@@ -35,6 +36,9 @@ export function getLocalizedBasePaths(): string[] {
     "/help",
     "/terms",
     "/refund-policy",
+    "/payment-methods",
+    "/insights",
+    ...insightArticles.map((article) => `/insights/${article.slug}`),
   ];
 }
 

@@ -10,12 +10,15 @@ export function localizedMetadata({
   title,
   description,
   image = "/og/home.png",
+  article,
 }: {
   locale: Locale;
   basePath: string;
   title: string;
   description: string;
   image?: string;
+  /** Article pages: Open Graph type "article" with dates, authors and tags. */
+  article?: { publishedTime: string; modifiedTime: string; authors: string[]; tags: string[] };
 }): Metadata {
   const url = absoluteLocalized(basePath, locale);
   return {
@@ -28,7 +31,7 @@ export function localizedMetadata({
       url,
       siteName: "Pakish Institute",
       locale: LOCALE_META[locale].ogLocale,
-      type: "website",
+      ...(article ? { type: "article" as const, ...article } : { type: "website" as const }),
       images: [{ url: `${SITE}${image}`, width: 1200, height: 630, alt: title }],
     },
     twitter: { card: "summary_large_image", title, description, images: [`${SITE}${image}`] },

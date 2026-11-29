@@ -1,23 +1,29 @@
 import type { InsightArticle } from "@/lib/insights/types";
 import { SITE_URL } from "@/lib/insights/site";
-import { insightUrl } from "@/lib/insights/utils";
 import { SITE_LOGO, absoluteUrl } from "@/lib/seo";
 import { ogImagePath } from "@/lib/og";
+import { LOCALE_META, absoluteLocalized, type Locale } from "@/lib/i18n/config";
+import { INSIGHTS_UI } from "@/lib/i18n/insights/ui";
+import { stripMarkdownLinks } from "@/lib/i18n/links";
 
 interface ArticleJsonLdProps {
   article: InsightArticle;
+  locale?: Locale;
 }
 
-export function ArticleJsonLd({ article }: ArticleJsonLdProps) {
-  const url = insightUrl(article.slug);
+export function ArticleJsonLd({ article, locale = "en" }: ArticleJsonLdProps) {
+  const ui = INSIGHTS_UI[locale];
+  const url = absoluteLocalized(`/insights/${article.slug}`, locale);
   const imageUrl = absoluteUrl(ogImagePath(article.slug));
   const logoUrl = absoluteUrl(SITE_LOGO);
+  const inLanguage = LOCALE_META[locale].hreflang;
 
   const articleSchema = {
     "@context": "https://schema.org",
     "@type": "Article",
     headline: article.title,
     description: article.description,
+    inLanguage,
     image: [imageUrl],
     author: {
       "@type": "Organization",
@@ -40,7 +46,10 @@ export function ArticleJsonLd({ article }: ArticleJsonLdProps) {
       "@id": url,
     },
     keywords: article.tags.join(", "),
-    articleSection: article.category,
+    articleSection: ui.categories[article.category],
+    ...(locale !== "en" && {
+      translationOfWork: { "@type": "Article", "@id": absoluteLocalized(`/insights/${article.slug}`, "en") },
+    }),
   };
 
   const breadcrumbSchema = {
@@ -50,14 +59,14 @@ export function ArticleJsonLd({ article }: ArticleJsonLdProps) {
       {
         "@type": "ListItem",
         position: 1,
-        name: "Home",
-        item: SITE_URL,
+        name: ui.home,
+        item: absoluteLocalized("/", locale),
       },
       {
         "@type": "ListItem",
         position: 2,
-        name: "Insights",
-        item: `${SITE_URL}/insights`,
+        name: ui.indexBreadcrumb,
+        item: absoluteLocalized("/insights", locale),
       },
       {
         "@type": "ListItem",
@@ -73,12 +82,13 @@ export function ArticleJsonLd({ article }: ArticleJsonLdProps) {
       ? {
           "@context": "https://schema.org",
           "@type": "FAQPage",
+          inLanguage,
           mainEntity: article.faq.map((item) => ({
             "@type": "Question",
             name: item.question,
             acceptedAnswer: {
               "@type": "Answer",
-              text: item.answer,
+              text: stripMarkdownLinks(item.answer),
             },
           })),
         }
