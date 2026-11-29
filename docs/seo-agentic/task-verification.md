@@ -21,3 +21,11 @@ Status: provisional (local) · Date: 2026-11-29
 - sitemap.xml lists 48 Roman Urdu URL references (entries + alternates).
 - A2A live call "Which course for freelancing?" → skill course-recommendation.
 - Status: completed for Phases A–D. Limitation: no engine citation or agent adoption is claimed; the weekly report will show real usage.
+
+## Live (pakish.org, 2026-11-29) — Phase C3: Insights and remaining gaps
+- Deploy run 46270550334 (commit 5490813) succeeded.
+- 200, exactly one H1, self-canonical and 4 hreflang (en-PK, ur-Latn-PK, ur-PK, x-default): /roman-urdu/insights, /ur/insights and all 9 articles in both languages (20 URLs), /roman-urdu/payment-methods, /ur/payment-methods; English /insights and /payment-methods now carry the same 4 hreflang.
+- sitemap.xml lists 30 Insights URLs (10 English + 20 localized) with alternates.
+- /ur/payment-methods shows IBAN PK34MEZN0001500101991445 unchanged (LTR).
+- Local checks before push: npm test 88/88, tsc clean, eslint clean on changed files, next build clean (115 pages); unknown localized slug → 404; mobile 375px no horizontal overflow on /ur article and payment pages; Urdu body line-height 35.2px at 16px.
+- Status: completed. No ranking or traffic change is claimed.

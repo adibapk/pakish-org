@@ -1,6 +1,6 @@
 # Pakish.org master plan — AI agents, redesign, three languages, SEO/GEO
 
-Status: Phases A–D live on 2026-11-29 (commits 2de76a5, 9ec62c7, 3064f79). Next: Phase C2 — translate navbar menus, admission form labels, help, workshops, Women's Empowerment and legal summaries.
+Status: Phases A–D, C2 and C3 live on 2026-11-29 (commits 2de76a5, 9ec62c7, 3064f79, 12e9090, 2c79be6, 5490813). Multilingual rollout complete: all 9 Insights articles, payment methods, admission next steps and site chrome exist in English, Roman Urdu and Urdu. Remaining English by design: binding legal text, the Student Guide, privacy, the AI agents page, and the detailed Women's Empowerment fee-support form.
 
 Date: 2026-11-29 · Decision authority: delegated by the owner ("decide as if you owned the project") · Deploy target: production (`master` auto-deploys)
 
@@ -43,9 +43,18 @@ Owner decision: the current shadcn landing template looks generic. I will use Cl
 - `/ur/course-fees` now serves Urdu script (no redirect, so the URL keeps its history); the Roman Urdu fee guide lives at `/roman-urdu/course-fees`.
 - hreflang on every translated page: `en-PK`, `ur-Latn-PK` (Roman Urdu), `ur-PK` (Urdu script), `x-default` → English. Self-referencing canonicals per language.
 - Language selector in the header (and footer) that links to the same page in the other language and remembers the choice.
-- Scope, in order: home, courses index, all 7 course pages (overview, outcomes, audience, FAQ, fees; tool names and lesson titles stay in English where that is how learners search), course fees, ways to learn and admission, campus, workshops, help for students, Women's Empowerment, contact, AI agents summary. Legal pages get a translated summary that links to the binding English text. Insight articles stay English for now (marked as a later phase).
+- Scope, in order: home, courses index, all 7 course pages (overview, outcomes, audience, FAQ, fees; tool names and lesson titles stay in English where that is how learners search), course fees, ways to learn and admission, campus, workshops, help for students, Women's Empowerment, contact, AI agents summary. Legal pages get a translated summary that links to the binding English text. Insight articles were translated in Phase C3 (below).
 - Translation quality: natural, conversational Pakistani Urdu, not word-for-word; consistent glossary (course = course/kors, fee = fees/فیس, admission = admission/داخلہ). Numbers stay in Western digits for clarity.
 - Schema `inLanguage` per page; Course JSON-LD per language.
+
+### Phase C3 — Insights and remaining gaps (live 2026-11-29)
+
+- All 9 Insights articles in Roman Urdu (`/roman-urdu/insights/...`) and Urdu (`/ur/insights/...`), stored as typed data in `lib/i18n/insights/<slug>.ts`. A test enforces identical block structure, links and numbers versus English, plus title/description length limits.
+- `/insights` and each article are in `getLocalizedBasePaths()`, so hreflang, sitemap alternates and the language switcher cover them. Article JSON-LD carries `inLanguage`, a localized BreadcrumbList and `translationOfWork`.
+- `/roman-urdu/payment-methods` and `/ur/payment-methods`: explanatory text only; account numbers, IBAN, TILL ID, QR images and names unchanged; pre-payment notice kept with an English-is-binding line.
+- Admission "what happens next" screen and payment proof form follow the form locale. Footer, theme toggle and menu label localized.
+- Kept in English on purpose: Women's Empowerment fee-support form (staff review identical answers; localized pages explain this and offer WhatsApp help), Student Guide, privacy, AI agents page, binding legal text, external source titles, WhatsApp prefill templates.
+- Nastaliq: `.font-urdu .text-base/.text-lg/.text-xl` line-height 2.2 so long-form Urdu does not crowd.
 
 ## Phase D — SEO/GEO deep pass
 
