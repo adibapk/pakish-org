@@ -36,8 +36,9 @@ export const FooterSection = () => {
           <div className="sm:col-span-2">
             <BrandLogo href="/" imageClassName="h-12" />
             <p className="mt-4 text-muted-foreground max-w-sm">
-              Professional IT &amp; AI training across Pakistan — Gulshan-e-Iqbal,
-              Karachi, live online, and team training.
+              Practical IT &amp; AI skills across Pakistan — 1-to-1 and
+              small-group live online, team training, and campus learning in
+              Gulshan-e-Iqbal, Karachi on request.
             </p>
             <div className="mt-6">
               <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">

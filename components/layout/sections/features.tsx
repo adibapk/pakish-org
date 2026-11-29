@@ -16,16 +16,16 @@ const featureList: FeaturesProps[] = [
       "Structured programs with live instruction, practical assignments, and portfolio-ready work — not theory-only slides.",
   },
   {
-    icon: "MapPin",
-    title: "Karachi Campus",
+    icon: "Video",
+    title: "Learn Your Way",
     description:
-      "On-site learning at Gulshan-e-Iqbal, Karachi when cohorts are scheduled, with mentor support and equipped workspaces.",
+      "1-to-1 or small-group classes live on Google Meet (or Zoom), team training at your office or online, and campus learning in Karachi on request.",
   },
   {
-    icon: "Video",
-    title: "Live Online Training",
+    icon: "Mail",
+    title: "Your @pakish.org Workspace",
     description:
-      "Join instructor-led Google Meet sessions from anywhere in Pakistan — one-to-one, group, or team formats.",
+      "Paid 1-to-1 and group packages include a Pakish Google Workspace account for your course period — Meet, Gmail, Drive and Docs in one login.",
   },
   {
     icon: "Bot",

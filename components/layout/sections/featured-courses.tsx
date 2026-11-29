@@ -18,8 +18,8 @@ export const FeaturedCoursesSection = () => {
             Six Professional Programs
           </h2>
           <p className="text-xl text-muted-foreground">
-            Transparent starting prices or custom quotes. Live Google Meet
-            classes, campus cohorts, and customized team training.
+            Indicative fees or custom quotes. Learn 1-to-1 or in a small group
+            live online, train your team, or ask about campus learning.
           </p>
         </div>
 

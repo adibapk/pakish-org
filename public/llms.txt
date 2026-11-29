@@ -1,6 +1,6 @@
 # Pakish Institute (pakish.org)
 
-> Pakish Institute is a commercial, career-focused technology training institute backed by Pakish Group (Est. 1999). It offers practical IT, AI, web development, cloud, WordPress, freelancing, and professional communication courses for students, professionals, freelancers, teams, and businesses in Pakistan.
+> Pakish Institute is a commercial, career-focused technology training institute backed by Pakish Group (Est. 1999). It offers practical IT, AI, web development, cloud, WordPress, freelancing, and professional communication courses for students, professionals, freelancers, teams, and businesses in Pakistan. Motto: "Hum parhatay nahi, sikhatay hain" (we don't just teach, we build skills).
 
 ## Primary pages
 
@@ -11,10 +11,11 @@
 - [Student Guide](https://pakish.org/help/students): application, fee confirmation, payment proof, and Academy access sequence
 - [Teacher Guide](https://pakish.org/help/teachers): instructor access notes (partially verified)
 - [Payment methods](https://pakish.org/payment-methods): informational fee channels used after staff confirms amount
-- [Terms of Training](https://pakish.org/terms): admission vs enrollment, written offers, conduct, and statutory rights (version 2026-09-27)
+- [Terms of Training](https://pakish.org/terms): admission vs enrollment, written offers, conduct, and statutory rights (version 2026-11-29)
 - [Payment & Cancellation Policy](https://pakish.org/refund-policy): no change-of-mind refund after payment; remedies preserved if Pakish fails to deliver agreed training
 - [Women's Empowerment](https://pakish.org/womens-empowerment): gatherings, mentorship, and limited need-based fee support for eligible women
-- [Gulshan-e-Iqbal campus](https://pakish.org/campus/gulshan-e-iqbal): IT and AI courses in Karachi
+- [Course fees](https://pakish.org/course-fees): indicative fees and durations (also in Roman Urdu at https://pakish.org/ur/course-fees)
+- [Gulshan-e-Iqbal campus](https://pakish.org/campus/gulshan-e-iqbal): campus learning on request and free weekend workshops in Karachi
 - [Insights](https://pakish.org/insights): practical guides about AI, careers, web, cloud, and freelancing in Pakistan
 - [Privacy notice](https://pakish.org/privacy): how admission and contact information is handled
 - [Academy](https://academy.pakish.org): authenticated learning platform (login required; invite-only registration)
@@ -23,7 +24,11 @@
 
 - Q: Do I need an invitation to apply? A: No. Apply at https://pakish.org/admission without an invitation code.
 - Q: Does submitting the form enroll me? A: No. Application → staff review → dated fee offer → payment proof → verification → Academy invitation → enrollment.
-- Q: When should I pay? A: Only after a dated written fee offer that states the amount, course details, and policy version 2026-09-27.
+- Q: Can I get advice before choosing? A: Yes. Free counselling on WhatsApp (+92 300 8222456): share your interests and goals and staff suggest a course and format.
+- Q: Are the website fees final? A: No. Fees are indicative; the final fee depends on format, duration, group size and customisation and is confirmed in a written offer.
+- Q: Is there a group discount? A: Yes. A small group of 3 to 6 learners usually pays up to 25% less per person; exact fees are in the written offer.
+- Q: Do learners get a @pakish.org account? A: Paid 1-to-1 and group packages include a Pakish Google Workspace account for the course period (normally plus 30 days). Learners may use personal Gmail instead, without Workspace features.
+- Q: When should I pay? A: Only after a dated written fee offer that states the amount, course details, and policy version 2026-11-29.
 - Q: Are fees refunded if I change my mind after paying? A: No discretionary change-of-mind refund after payment (including before the first class). Remedies under applicable law still apply if Pakish does not provide the agreed training, materially misrepresents it, or provides a faulty service. See https://pakish.org/refund-policy
 - Q: Why does Academy ask for an invite code? A: Account creation is invite-only; access is issued after admission approval and enrollment.
 
@@ -39,9 +44,12 @@
 
 ## Learning modes
 
-- Live online (Google Meet) — individual, group, office/team, and customized workshops
-- In person at Gulshan-e-Iqbal, Main University Road, Karachi (when cohorts are scheduled)
-- Office / team training and customized workshops at client locations
+Delivery is planned case by case after free counselling; there is no fixed public batch schedule.
+
+- 1-to-1 live online (Google Meet by default; Zoom or another platform if agreed)
+- Small group live online — learners from any city, lower fee per person
+- Team / organisation training — at the client's premises or online (for example 1–3 sessions a week)
+- Campus learning on request at Gulshan-e-Iqbal, Main University Road, Karachi
 
 ## Future campus planning
 

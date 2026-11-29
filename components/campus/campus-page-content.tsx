@@ -44,8 +44,8 @@ export function CampusPageContent({ campus }: CampusPageContentProps) {
 
           <div className="flex flex-col items-center justify-center gap-4 pt-2 sm:flex-row">
             <Button asChild>
-              <Link href={`/admission?campus=${campus.slug}`}>
-                Apply for Admission
+              <Link href="/admission?training=in-center">
+                Ask About Campus Learning
               </Link>
             </Button>
             <Button asChild variant="secondary">
@@ -73,8 +73,10 @@ export function CampusPageContent({ campus }: CampusPageContentProps) {
             Which course can I study in Gulshan-e-Iqbal?
           </h2>
           <p className="mt-4 text-muted-foreground">
-            Ask admissions to confirm the campus schedule for your chosen program.
-            Each outline lists the projects, format and fee.
+            Any course can be arranged on campus on request, depending on
+            instructor availability and timing. Most learners study the same
+            syllabus live online, 1-to-1 or in a small group. Each outline lists
+            the projects, format and indicative fee.
           </p>
           <ul className="mt-5 grid gap-3 sm:grid-cols-2">
             {getAllCourses().map((course) => (
@@ -93,6 +95,7 @@ export function CampusPageContent({ campus }: CampusPageContentProps) {
         </div>
       </section>
 
+      {(campus.needs?.length ?? 0) > 0 && (
       <section className="border-t border-border py-12 md:py-20">
         <div className="mx-auto max-w-4xl">
           <p className="mb-2 text-center text-lg text-primary tracking-wider">
@@ -152,6 +155,7 @@ export function CampusPageContent({ campus }: CampusPageContentProps) {
           </div>
         </div>
       </section>
+      )}
 
       <FooterSection />
     </div>

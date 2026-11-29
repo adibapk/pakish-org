@@ -101,9 +101,10 @@ export const ContactSection = () => {
             <h2 className="text-3xl md:text-4xl font-bold">Connect With Us</h2>
           </div>
           <p className="mb-4 text-muted-foreground lg:w-5/6">
-            Contact us for course enrollment, fee quotes, campus visits, or team
-            training inquiries. We will guide you through program options at
-            Gulshan-e-Iqbal, Karachi, live online, or your workplace.
+            Ask for free counselling, a fee quote, team training or campus
+            learning. We help you choose a course and a format — 1-to-1 or
+            small group online, training at your workplace, or our
+            Gulshan-e-Iqbal, Karachi campus on request.
           </p>
           <p className="mb-8 text-sm text-muted-foreground lg:w-5/6">
             For Women&apos;s Empowerment gatherings or need-based fee support,
@@ -259,8 +260,9 @@ export const ContactSection = () => {
                         </Select>
                         <FormMessage />
                         <p className="text-xs text-muted-foreground">
-                          Choose enrollment, fee details, campus visit, team
-                          training, or Women&apos;s Empowerment inquiries.
+                          Choose free counselling, enrollment and fees, team
+                          training, campus learning, or Women&apos;s
+                          Empowerment inquiries.
                         </p>
                       </FormItem>
                     )}
@@ -280,7 +282,7 @@ export const ContactSection = () => {
                             placeholder={
                               isGatheringIntent
                                 ? "Share your city, preferred timing, and what you hope to learn at the gathering."
-                                : "Tell us which course you are interested in, your preferred campus or online option, and any questions about fees or schedule."
+                                : "Tell us your goals or the course you are interested in, whether you prefer 1-to-1, a small group, team training or campus learning, and any questions about fees or schedule."
                             }
                             className="resize-none"
                             {...field}

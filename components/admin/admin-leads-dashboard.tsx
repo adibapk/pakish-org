@@ -8,7 +8,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { TRAINING_PREFERENCE_OPTIONS } from "@/lib/admission/constants";
+import { describeTrainingPreference } from "@/lib/admission/constants";
 import { DISCOVERY_SOURCE_LABELS } from "@/lib/admission/discovery-source";
 import type { AdmissionLead } from "@/lib/admission/lead";
 import type { AdminLeadAction } from "@/lib/admission/lifecycle";
@@ -42,12 +42,7 @@ interface AdminLeadsDashboardProps {
   initialLeads: AdmissionLead[];
 }
 
-function preferenceLabel(value: AdmissionLead["trainingPreference"]) {
-  return (
-    TRAINING_PREFERENCE_OPTIONS.find((option) => option.value === value)?.label ??
-    value
-  );
-}
+
 
 function formatDate(value: string) {
   try {
@@ -201,7 +196,7 @@ export function AdminLeadsDashboard({ initialLeads }: AdminLeadsDashboardProps) 
                     </div>
                     <div>
                       <dt className="text-muted-foreground">Training preference</dt>
-                      <dd>{preferenceLabel(lead.trainingPreference)}</dd>
+                      <dd>{describeTrainingPreference(lead)}</dd>
                     </div>
                     {lead.discoverySource && (
                       <div>

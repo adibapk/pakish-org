@@ -120,6 +120,8 @@ export async function createAdmissionLead(
     courseSlug: course.slug,
     courseTitle: course.title,
     trainingPreference: input.trainingPreference,
+    platformPreference: input.platformPreference,
+    groupSize: input.groupSize,
     message: input.message?.trim() || undefined,
     discoverySource: input.discoverySource,
     createdAt: now,

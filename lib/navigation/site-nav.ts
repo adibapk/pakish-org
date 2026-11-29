@@ -11,24 +11,34 @@ export interface NavLink {
 
 export const TRAINING_LINKS: NavLink[] = [
   {
-    href: "/campus/gulshan-e-iqbal",
-    label: "Karachi Campus",
-    description: "In-person IT and AI training at our Gulshan-e-Iqbal campus.",
+    href: "/admission?training=live-online",
+    label: "1-to-1 Live Online",
+    description: "A dedicated instructor on Google Meet or Zoom, on your schedule.",
   },
   {
-    href: "/#learning-options",
-    label: "Live Online",
-    description: "Instructor-led Google Meet classes from anywhere in Pakistan.",
+    href: "/admission?training=group-online",
+    label: "Small Group Online",
+    description: "Learn with friends or colleagues from any city and pay less per person.",
   },
   {
     href: "/admission?training=office-team",
     label: "Team Training",
-    description: "Customized workplace and team upskilling programs.",
+    description: "AI and digital skills for your staff, at your office or online.",
+  },
+  {
+    href: "/?subject=counselling#contact",
+    label: "Free Counselling",
+    description: "Not sure what to learn? Tell us your goals and we will suggest a plan.",
   },
   {
     href: WORKSHOP_PATH,
     label: "Free Workshops",
     description: "Free introductory workshops on weekends at our Karachi campus.",
+  },
+  {
+    href: "/campus/gulshan-e-iqbal",
+    label: "Campus (on request)",
+    description: "Face-to-face learning in Gulshan-e-Iqbal, Karachi, arranged on request.",
   },
 ];
 

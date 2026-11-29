@@ -28,12 +28,18 @@ import {
 import { Textarea } from "@/components/ui/textarea";
 import {
   ADMISSION_PAGE_COPY,
+  PLATFORM_PREFERENCE_OPTIONS,
   TRAINING_PREFERENCE_OPTIONS,
+  parseTrainingParam,
+  usesOnlinePlatform,
   buildAdmissionWhatsAppUrl,
   buildCourseInfoWhatsAppUrl,
   type AdmissionRequestPayload,
+  type PlatformPreference,
   type TrainingPreference,
 } from "@/lib/admission";
+import { COUNSELLING, COUNSELLING_WHATSAPP_URL } from "@/lib/delivery-model";
+import { POLICY_VERSION } from "@/lib/legal/policy-meta";
 import { DISCOVERY_SOURCES, DISCOVERY_SOURCE_LABELS } from "@/lib/admission/discovery-source";
 import type { PublicAdmissionLeadResponse } from "@/lib/admission/lead";
 import { trackEvent } from "@/lib/analytics";
@@ -68,9 +74,20 @@ const formSchema = z.object({
       { message: "Please select a valid course." }
     ),
   trainingPreference: z.enum(
-    ["live-online", "in-center", "office-team", "home-onsite"],
-    { required_error: "Please select a training preference." }
+    ["live-online", "group-online", "office-team", "in-center"],
+    { required_error: "Please choose how you would like to learn." }
   ),
+  platformPreference: z
+    .union([z.enum(["google-meet", "zoom", "other", "not-sure"]), z.literal("")])
+    .optional(),
+  groupSize: z
+    .string()
+    .optional()
+    .refine(
+      (value) =>
+        !value || (/^\d+$/.test(value) && Number(value) >= 2 && Number(value) <= 200),
+      { message: "Enter a group size between 2 and 200." }
+    ),
   message: z.string().optional(),
   discoverySource: z.union([z.enum(DISCOVERY_SOURCES), z.literal("")]).optional(),
   website: z.string().optional(),
@@ -81,11 +98,13 @@ type CourseAdmissionFormValues = z.infer<typeof formSchema>;
 interface CourseAdmissionFormProps {
   initialCourseSlug?: string;
   initialMessage?: string;
+  initialTraining?: string;
 }
 
 export function CourseAdmissionForm({
   initialCourseSlug,
   initialMessage,
+  initialTraining,
 }: CourseAdmissionFormProps) {
   const courses = useMemo(() => getAllCourses(), []);
   const validInitial = getCourseBySlug(initialCourseSlug ?? "")?.slug;
@@ -103,6 +122,11 @@ export function CourseAdmissionForm({
       whatsapp: "",
       email: "",
       courseSlug: validInitial,
+      trainingPreference: parseTrainingParam(initialTraining) as
+        | CourseAdmissionFormValues["trainingPreference"]
+        | undefined,
+      platformPreference: "",
+      groupSize: "",
       message: initialMessage ?? "",
       discoverySource: "",
       website: "",
@@ -114,6 +138,10 @@ export function CourseAdmissionForm({
     name: "courseSlug",
   });
   const selectedCourse = getCourseBySlug(watchedCourseSlug ?? "");
+  const watchedTraining = useWatch({
+    control: form.control,
+    name: "trainingPreference",
+  });
 
   useEffect(() => {
     if (watchedCourseSlug) {
@@ -138,6 +166,13 @@ export function CourseAdmissionForm({
           email: values.email?.trim() || undefined,
           courseSlug: values.courseSlug,
           trainingPreference: values.trainingPreference,
+          platformPreference: usesOnlinePlatform(values.trainingPreference)
+            ? values.platformPreference || undefined
+            : undefined,
+          groupSize:
+            values.trainingPreference === "group-online" && values.groupSize
+              ? Number(values.groupSize)
+              : undefined,
           message: values.message?.trim() || undefined,
           discoverySource: values.discoverySource || undefined,
           website: values.website || "",
@@ -160,6 +195,13 @@ export function CourseAdmissionForm({
         courseSlug: values.courseSlug,
         courseTitle: data.courseTitle || course.title,
         trainingPreference: values.trainingPreference as TrainingPreference,
+        platformPreference: usesOnlinePlatform(values.trainingPreference)
+          ? ((values.platformPreference || undefined) as PlatformPreference | undefined)
+          : undefined,
+        groupSize:
+          values.trainingPreference === "group-online" && values.groupSize
+            ? Number(values.groupSize)
+            : undefined,
         message: values.message?.trim() || undefined,
         submittedAt: data.createdAt || new Date().toISOString(),
         source: "web-admission-form",
@@ -229,7 +271,7 @@ export function CourseAdmissionForm({
             <p className="mt-3 text-sm text-muted-foreground">
               Applying is free and is not a purchase. Before any payment, staff
               send a dated written fee offer with policy version{" "}
-              <strong className="text-foreground">2026-09-27</strong>. Read the{" "}
+              <strong className="text-foreground">{POLICY_VERSION}</strong>. Read the{" "}
               <Link
                 href="/terms"
                 className="text-primary underline-offset-4 hover:underline"
@@ -248,16 +290,18 @@ export function CourseAdmissionForm({
           </div>
 
           <div className="space-y-3 rounded-xl border border-secondary bg-card p-5">
-            <p className="font-medium text-foreground">Prefer WhatsApp?</p>
+            <p className="font-medium text-foreground">{COUNSELLING.title}</p>
             <p className="text-sm text-muted-foreground">
-              Message us on {PAYMENT_CONFIRMATION.whatsappDisplay} for quick
-              course information.
+              {COUNSELLING.description} WhatsApp:{" "}
+              {PAYMENT_CONFIRMATION.whatsappDisplay}.
             </p>
             <Button asChild variant="outline" className="w-full sm:w-auto">
               <a
-                href={buildCourseInfoWhatsAppUrl(
-                  selectedCourse?.title ?? "Pakish Institute"
-                )}
+                href={
+                  selectedCourse
+                    ? buildCourseInfoWhatsAppUrl(selectedCourse.title)
+                    : COUNSELLING_WHATSAPP_URL
+                }
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() =>
@@ -268,7 +312,7 @@ export function CourseAdmissionForm({
                 }
               >
                 <MessageCircle className="mr-2 size-4" />
-                Ask on WhatsApp
+                {COUNSELLING.cta}
               </a>
             </Button>
             <p className="text-sm text-muted-foreground">
@@ -398,14 +442,14 @@ export function CourseAdmissionForm({
                   name="trainingPreference"
                   render={({ field }) => (
                     <FormItem>
-                      <FormLabel>Training Preference</FormLabel>
+                      <FormLabel>How would you like to learn?</FormLabel>
                       <Select
                         onValueChange={field.onChange}
                         value={field.value}
                       >
                         <FormControl>
                           <SelectTrigger>
-                            <SelectValue placeholder="Choose training format" />
+                            <SelectValue placeholder="Choose a learning format" />
                           </SelectTrigger>
                         </FormControl>
                         <SelectContent>
@@ -423,6 +467,57 @@ export function CourseAdmissionForm({
                     </FormItem>
                   )}
                 />
+
+                {watchedTraining === "group-online" && (
+                  <FormField
+                    control={form.control}
+                    name="groupSize"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Group size, if you already have a group (optional)</FormLabel>
+                        <FormControl>
+                          <Input
+                            inputMode="numeric"
+                            placeholder="For example 4"
+                            {...field}
+                          />
+                        </FormControl>
+                        <p className="text-xs text-muted-foreground">
+                          No group yet? Leave this empty and we can try to add
+                          you to one. Groups of 3 to 6 usually pay up to 25%
+                          less per person.
+                        </p>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
+
+                {usesOnlinePlatform(watchedTraining) && (
+                  <FormField
+                    control={form.control}
+                    name="platformPreference"
+                    render={({ field }) => (
+                      <FormItem>
+                        <FormLabel>Preferred class platform (optional)</FormLabel>
+                        <FormControl>
+                          <select
+                            {...field}
+                            className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                          >
+                            <option value="">Select a platform</option>
+                            {PLATFORM_PREFERENCE_OPTIONS.map((option) => (
+                              <option key={option.value} value={option.value}>
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                        </FormControl>
+                        <FormMessage />
+                      </FormItem>
+                    )}
+                  />
+                )}
 
                 <FormField
                   control={form.control}
@@ -454,7 +549,7 @@ export function CourseAdmissionForm({
                       <FormLabel>Message / Requirements (optional)</FormLabel>
                       <FormControl>
                         <Textarea
-                          placeholder="Schedule preferences, team size, customization needs..."
+                          placeholder="Your goals, preferred days and times, team size, or anything you want advice on"
                           className="min-h-[110px]"
                           {...field}
                         />

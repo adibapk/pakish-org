@@ -1,36 +1,102 @@
-import type { TrainingPreferenceOption } from "./types";
+import type {
+  PlatformPreference,
+  TrainingPreference,
+  TrainingPreferenceOption,
+} from "./types";
 
+/** Options shown on the admission form (legacy home-onsite is not offered). */
 export const TRAINING_PREFERENCE_OPTIONS: TrainingPreferenceOption[] = [
   {
     value: "live-online",
-    label: "Live Online Classes (Google Meet)",
+    label: "1-to-1 live online (Google Meet or Zoom)",
   },
   {
-    value: "in-center",
-    label: "In-Center Training",
+    value: "group-online",
+    label: "Small group live online (lower fee per person)",
   },
   {
     value: "office-team",
-    label: "Office / Team Training",
+    label: "Team / organisation training (online or at your office)",
   },
   {
-    value: "home-onsite",
-    label: "Home / On-Site Training",
+    value: "in-center",
+    label: "Campus learning in Gulshan-e-Iqbal (on request)",
   },
 ];
+
+/** Labels for every stored value, including legacy records. */
+export const TRAINING_PREFERENCE_LABELS: Record<TrainingPreference, string> = {
+  "live-online": "1-to-1 live online",
+  "group-online": "Small group live online",
+  "office-team": "Team / organisation training",
+  "in-center": "Campus learning (Gulshan-e-Iqbal, on request)",
+  "home-onsite": "Home / on-site (legacy option)",
+};
+
+export const PLATFORM_PREFERENCE_OPTIONS: {
+  value: PlatformPreference;
+  label: string;
+}[] = [
+  { value: "google-meet", label: "Google Meet (recommended)" },
+  { value: "zoom", label: "Zoom" },
+  { value: "other", label: "Other — I'll explain in the message" },
+  { value: "not-sure", label: "Not sure yet" },
+];
+
+export const PLATFORM_PREFERENCE_LABELS: Record<PlatformPreference, string> = {
+  "google-meet": "Google Meet",
+  zoom: "Zoom",
+  other: "Other",
+  "not-sure": "Not sure",
+};
+
+/** Formats where an online platform choice applies. */
+export function usesOnlinePlatform(value?: TrainingPreference): boolean {
+  return (
+    value === "live-online" ||
+    value === "group-online" ||
+    value === "office-team"
+  );
+}
+
+export function trainingPreferenceLabel(value: TrainingPreference): string {
+  return TRAINING_PREFERENCE_LABELS[value] ?? value;
+}
+
+/** Full staff-facing description: format, platform and group size. */
+export function describeTrainingPreference(lead: {
+  trainingPreference: TrainingPreference;
+  platformPreference?: PlatformPreference;
+  groupSize?: number;
+}): string {
+  const parts = [trainingPreferenceLabel(lead.trainingPreference)];
+  if (lead.groupSize) parts.push(`group of ${lead.groupSize}`);
+  if (lead.platformPreference) {
+    parts.push(`platform: ${PLATFORM_PREFERENCE_LABELS[lead.platformPreference]}`);
+  }
+  return parts.join(" · ");
+}
+
+/** Maps a ?training= query value to a form option, if valid. */
+export function parseTrainingParam(
+  value?: string
+): TrainingPreference | undefined {
+  return TRAINING_PREFERENCE_OPTIONS.find((option) => option.value === value)
+    ?.value;
+}
 
 export const ADMISSION_NEXT_STEPS = [
   {
     step: "1",
-    title: "We contact you and confirm course details.",
+    title: "Free counselling: we contact you to confirm the right course and format.",
     detail:
-      "Expect a review call or message about format, schedule options, and fit — before any payment request.",
+      "On WhatsApp, phone or email we discuss your goals, the course, the format (1-to-1, small group, team or campus), platform and schedule — before any payment request.",
   },
   {
     step: "2",
     title: "Fee and payment instructions are confirmed by staff.",
     detail:
-      "You receive a dated written offer with amount, course details, and policy version 2026-09-27 before any payment request. Public payment pages stay informational until then.",
+      "You receive a dated written offer with amount, course details, and policy version 2026-11-29 before any payment request. Public payment pages stay informational until then.",
   },
   {
     step: "3",
@@ -49,7 +115,7 @@ export const ADMISSION_NEXT_STEPS = [
 export const ADMISSION_PAGE_COPY = {
   heroHeading: "Start Your Learning Journey",
   heroDescription:
-    "Apply without an invitation. Submit your admission request and our team will contact you with course details, schedule, and next steps. Academy login access is issued after admission approval and enrollment — not instantly at signup.",
+    "Apply free, without an invitation — applying is not a purchase. Tell us what you want to learn and how — 1-to-1, small group, team training or campus on request. We call or message you for free counselling, agree the plan with you, and confirm the final fee in writing before you pay.",
   noInviteNote:
     "Apply without an invitation. Academy access is issued after admission approval and enrollment.",
   paymentConfirmNote:
@@ -57,7 +123,7 @@ export const ADMISSION_PAGE_COPY = {
   academyAccessNote:
     "Pakish Academy (academy.pakish.org) uses invite-only registration. Approved and enrolled learners receive login access from our academic team.",
   policyRequestNote:
-    "Before you pay, read the Terms of Training and Payment & Cancellation Policy (version 2026-09-27). Course fees are not refunded for a change of mind after payment; statutory remedies still apply if Pakish does not provide the agreed training.",
+    "Before you pay, read the Terms of Training and Payment & Cancellation Policy (version 2026-11-29). Course fees are not refunded for a change of mind after payment; statutory remedies still apply if Pakish does not provide the agreed training.",
 } as const;
 
 export function getAdmissionPath(courseSlug?: string): string {

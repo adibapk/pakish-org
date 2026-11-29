@@ -4,8 +4,10 @@
  * Pakistan-qualified counsel review remains open; this is not a legal opinion.
  */
 
-export const POLICY_EFFECTIVE_DATE = "27 September 2026";
-export const POLICY_VERSION = "2026-09-27";
+export const POLICY_EFFECTIVE_DATE = "29 November 2026";
+export const POLICY_VERSION = "2026-11-29";
+/** Earlier published version — still governs offers accepted before 29 November 2026. */
+export const PREVIOUS_POLICY_VERSION = "2026-09-27";
 
 export const TERMS_PATH = "/terms";
 export const REFUND_POLICY_PATH = "/refund-policy";

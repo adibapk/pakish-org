@@ -5,7 +5,7 @@
  * fresh-profile + previously-visited normal-cache role proof is accepted.
  */
 
-export const HELP_UI_VERIFIED_DATE = "2026-09-27";
+export const HELP_UI_VERIFIED_DATE = "2026-11-29";
 export const ACADEMY_UI_ROLE_PROOF = "not-yet-verified" as const;
 
 export const STUDENT_JOURNEY_STATES = [
@@ -82,7 +82,9 @@ export const STUDENT_GUIDE_SECTIONS: HelpGuideSection[] = [
     title: "1. Choose a course",
     body: [
       "Browse https://pakish.org/courses or open any of the seven public course pages.",
-      "Note the training format (live online, campus, team) and that fees are confirmed after counseling — published pages do not invent a fixed invoice for every learner.",
+      "Choose how you want to learn: 1-to-1 live online, a small group live online (usually up to 25% less per person for 3 to 6 learners), team training for your organisation, or campus learning in Gulshan-e-Iqbal on request. Classes use Google Meet by default, or Zoom if agreed.",
+      "Website fees are indicative. Your final fee is confirmed after free counselling in a dated written offer, and can be lower or higher depending on format, duration and group size.",
+      "Not sure which course fits? Ask for free counselling on WhatsApp (+92 300 8222456) and share your interests and goals.",
       "Women's Empowerment is a separate initiative with its own page; it is not a women-only institute policy.",
     ],
     qa: [
@@ -182,7 +184,7 @@ export const STUDENT_GUIDE_SECTIONS: HelpGuideSection[] = [
     body: [
       "Support: admin@pakish.org, WhatsApp +92 300 8222456, billing@pakish.org for receipts.",
       "Privacy: https://pakish.org/privacy explains how admission and contact data is handled.",
-      "Terms: https://pakish.org/terms · Payment & Cancellation: https://pakish.org/refund-policy (version 2026-09-27). Course fees are not refunded for a learner's change of mind after payment; this does not remove remedies if Pakish fails to provide the agreed training or provides a faulty service.",
+      "Terms: https://pakish.org/terms · Payment & Cancellation: https://pakish.org/refund-policy (version 2026-11-29). Course fees are not refunded for a learner's change of mind after payment; this does not remove remedies if Pakish fails to provide the agreed training or provides a faulty service.",
       "Common failures: paying before fee confirmation; expecting instant Academy signup; assuming proof upload equals verification.",
     ],
   },

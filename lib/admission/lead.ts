@@ -12,7 +12,7 @@
 import type { CourseSlug } from "@/lib/courses/types";
 import type { DiscoverySource } from "./discovery-source";
 import type { AdmissionLeadLifecycle } from "./lifecycle";
-import type { TrainingPreference } from "./types";
+import type { PlatformPreference, TrainingPreference } from "./types";
 
 export type LeadStatus =
   | "New"
@@ -71,6 +71,8 @@ export interface AdmissionLead extends AdmissionLeadLifecycle {
   courseSlug: CourseSlug;
   courseTitle: string;
   trainingPreference: TrainingPreference;
+  platformPreference?: PlatformPreference;
+  groupSize?: number;
   discoverySource?: DiscoverySource;
   message?: string;
   createdAt: string;
@@ -102,6 +104,8 @@ export interface CreateAdmissionLeadInput {
   email?: string;
   courseSlug: CourseSlug;
   trainingPreference: TrainingPreference;
+  platformPreference?: PlatformPreference;
+  groupSize?: number;
   discoverySource?: DiscoverySource;
   message?: string;
   enrollmentType?: string;

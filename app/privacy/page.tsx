@@ -38,7 +38,7 @@ export default function PrivacyPage() {
           <h1 className="text-3xl font-bold md:text-5xl">Pakish Institute Privacy Notice</h1>
           <p className="mt-5 text-lg text-muted-foreground">
             This notice explains how Pakish Institute handles information you
-            share through its forms and how it counts visits to learning resources. Last updated 27 November 2026.
+            share through its forms and how it counts visits to learning resources. Last updated 29 November 2026.
           </p>
 
           <div className="mt-10 space-y-9 text-base leading-7 text-muted-foreground">
@@ -89,6 +89,31 @@ export default function PrivacyPage() {
                 provider. The team uses it to coordinate your preferred
                 sessions, timing changes, seat confirmation and the related
                 learning opportunities described on the form.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-foreground">Admission format and counselling</h2>
+              <p className="mt-3">
+                The admission form asks how you would like to learn (1-to-1,
+                small group, team or campus), and optionally your preferred
+                class platform and group size. Staff use this, together with
+                anything you share during free counselling on WhatsApp, phone
+                or email, to plan your course and prepare a written fee offer.
+              </p>
+            </section>
+
+            <section>
+              <h2 className="text-2xl font-bold text-foreground">Pakish Workspace accounts</h2>
+              <p className="mt-3">
+                If your paid package includes a Pakish Google Workspace account
+                (for example yourname@pakish.org), we create it with your name
+                and contact details. Google processes the account under its
+                Workspace terms, and Pakish administrators can manage, suspend
+                and delete it. Use it for learning only. We suspend and delete
+                it after the period stated in your offer, normally the course
+                period plus 30 days, so please save anything you want to keep.
+                You can choose to use your own Google account instead.
               </p>
             </section>
 

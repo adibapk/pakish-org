@@ -19,14 +19,15 @@ import {
 import { getCoursePath } from "@/lib/courses";
 import { getAdmissionPath, buildCourseInfoWhatsAppUrl } from "@/lib/admission";
 import { TRAINING_FORMAT, TRAINING_OPTIONS } from "@/lib/courses/data";
+import { COUNSELLING, COUNSELLING_WHATSAPP_URL, WORKSPACE_PERK } from "@/lib/delivery-model";
 import { ArticleBody } from "@/components/insights/article-body";
 import type { Course } from "@/lib/courses/types";
 import {
   Building2,
   Check,
   Clock,
-  GraduationCap,
   Laptop,
+  MapPin,
   MessageCircle,
   Users,
 } from "lucide-react";
@@ -37,7 +38,7 @@ interface CourseDetailPageProps {
   course: Course;
 }
 
-const optionIcons = [Laptop, Users, Building2, GraduationCap] as const;
+const optionIcons = [Laptop, Users, Building2, MapPin] as const;
 
 function buildSecondaryAdmissionHref(course: Course): string {
   if (!course.cta?.secondaryPrefillMessage) {
@@ -424,8 +425,9 @@ export function CourseDetailPage({ course }: CourseDetailPageProps) {
               Training Options
             </h2>
             <p className="mx-auto mb-10 max-w-2xl text-center text-muted-foreground">
-              Training available through online individual classes, group
-              sessions, office/team training and customized workshops.
+              Learn 1-to-1 or in a small group live online, book training for
+              your team, or ask about campus learning on request. We agree the
+              format, platform and schedule with you case by case.
             </p>
             <div className="grid gap-5 sm:grid-cols-2">
               {TRAINING_OPTIONS.map((option, index) => {
@@ -447,6 +449,30 @@ export function CourseDetailPage({ course }: CourseDetailPageProps) {
                   </div>
                 );
               })}
+            </div>
+            <div className="mt-6 grid gap-5 sm:grid-cols-2">
+              <div className="rounded-xl border border-secondary bg-card p-5 text-sm">
+                <h3 className="mb-1 font-semibold text-foreground">
+                  {WORKSPACE_PERK.title}
+                </h3>
+                <p className="text-muted-foreground">
+                  {WORKSPACE_PERK.description}
+                </p>
+              </div>
+              <div className="rounded-xl border border-secondary bg-card p-5 text-sm">
+                <h3 className="mb-1 font-semibold text-foreground">
+                  {COUNSELLING.title}
+                </h3>
+                <p className="text-muted-foreground">{COUNSELLING.short}</p>
+                <a
+                  href={COUNSELLING_WHATSAPP_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-2 inline-block font-medium text-primary underline-offset-4 hover:underline"
+                >
+                  {COUNSELLING.cta}
+                </a>
+              </div>
             </div>
           </div>
         </section>

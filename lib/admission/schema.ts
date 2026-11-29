@@ -25,10 +25,21 @@ export const createAdmissionSchema = z.object({
   courseSlug: courseSlugEnum,
   trainingPreference: z.enum([
     "live-online",
+    "group-online",
     "in-center",
     "office-team",
     "home-onsite",
   ]),
+  platformPreference: z
+    .enum(["google-meet", "zoom", "other", "not-sure"])
+    .optional(),
+  groupSize: z.preprocess(
+    (value) =>
+      value === "" || value === null || value === undefined
+        ? undefined
+        : Number(value),
+    z.number().int().min(2).max(200).optional()
+  ),
   discoverySource: z.enum(DISCOVERY_SOURCES).optional(),
   message: z.preprocess(
     (value) => (value === "" || value === null ? undefined : value),

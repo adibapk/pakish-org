@@ -279,7 +279,7 @@ export const businessEnglishCourse: Course = {
     {
       question: "Are online, campus, group, or team options available?",
       answer:
-        "Yes. Pakish Institute can discuss live online, campus, individual, group, and team formats after understanding your goals and schedule. Delivery is confirmed during the consultation process.",
+        "Yes. You can learn 1-to-1 or in a small group live online (Google Meet or Zoom), arrange team training at your organisation or online, or ask about campus learning in Gulshan-e-Iqbal on request. The format is agreed during the free consultation.",
     },
     {
       question: "How are fees decided?",

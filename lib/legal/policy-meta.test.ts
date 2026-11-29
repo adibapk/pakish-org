@@ -24,7 +24,7 @@ describe("published training policy", () => {
   });
 
   it("registers terms and refund-policy routes and OG keys", () => {
-    assert.equal(POLICY_VERSION, "2026-09-27");
+    assert.equal(POLICY_VERSION, "2026-11-29");
     assert.equal(TERMS_PATH, "/terms");
     assert.equal(REFUND_POLICY_PATH, "/refund-policy");
     assert.ok(STATIC_ROUTES.some((route) => route.path === "/terms"));
@@ -39,7 +39,7 @@ describe("published training policy", () => {
       /do not publish a fixed public Terms/i
     );
     assert.match(ADMISSION_PAGE_COPY.policyRequestNote, /Terms of Training/i);
-    assert.match(ADMISSION_PAGE_COPY.policyRequestNote, /2026-09-27/);
+    assert.match(ADMISSION_PAGE_COPY.policyRequestNote, /2026-11-29/);
   });
 
   it("points the student guide at published policy URLs", () => {

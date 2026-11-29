@@ -1,14 +1,15 @@
+import { FEE_POLICY } from "@/lib/delivery-model";
 import { businessEnglishCourse } from "./business-english-course";
 import type { Course, CourseCatalogMeta } from "./types";
 
 export const COURSE_CATALOG_META: CourseCatalogMeta = {
   heroHeading: "IT, AI and Professional Skills Courses in Karachi and Online",
   heroDescription:
-    "Compare project-based technology courses and Business English training. Choose live online learning or ask about a Gulshan-e-Iqbal campus cohort.",
+    "Compare project-based technology courses and Business English training. Learn 1-to-1 or in a small group live online, train your team, or ask about campus learning in Gulshan-e-Iqbal on request.",
   seo: {
     title: "IT, AI & Digital Skills Courses | Pakish Institute",
     description:
-      "Explore practical AI, web development, cloud, WordPress and freelancing courses at Pakish Institute. Live Google Meet classes or customized on-site training.",
+      "Explore practical AI, web development, cloud, WordPress and freelancing courses at Pakish Institute. 1-to-1 and small-group live online classes, team training and free counselling.",
     keywords: [
       "Pakish Institute courses",
       "AI training Pakistan",
@@ -22,8 +23,8 @@ export const COURSE_CATALOG_META: CourseCatalogMeta = {
 
 export const TRAINING_FORMAT = [
   {
-    title: "Live Google Meet Classes",
-    description: "Instructor-led sessions with real-time interaction and Q&A.",
+    title: "Live Online Classes",
+    description: "Instructor-led sessions on Google Meet (or Zoom if agreed) with real-time Q&A.",
   },
   {
     title: "Practical Assignments",
@@ -45,25 +46,24 @@ export const TRAINING_FORMAT = [
 
 export const TRAINING_OPTIONS = [
   {
-    title: "Online individual classes",
-    description: "One-to-one sessions tailored to your pace and goals.",
+    title: "1-to-1 live online",
+    description: "A dedicated instructor, your pace, your schedule.",
   },
   {
-    title: "Group sessions",
-    description: "Learn with peers in a structured live cohort.",
+    title: "Small group live online",
+    description: "Learn with friends or colleagues from any city; groups of 3–6 usually pay up to 25% less per person.",
   },
   {
-    title: "Office / team training",
-    description: "Train your team at your workplace or preferred location.",
+    title: "Team & organisation training",
+    description: "At your office or online, built around your team's real work.",
   },
   {
-    title: "Customized workshops",
-    description: "Agenda, duration and depth aligned to your specific needs.",
+    title: "Campus learning on request",
+    description: "Prefer face-to-face? Ask about sessions at our Gulshan-e-Iqbal campus, Karachi.",
   },
 ] as const;
 
-export const PRICING_DISCLAIMER =
-  "Training fees may vary depending on course duration, number of participants, training format and customization requirements.";
+export const PRICING_DISCLAIMER = FEE_POLICY.description;
 
 export const courses: Course[] = [
   {
@@ -276,7 +276,7 @@ export const courses: Course[] = [
       {
         question: "Is training only online?",
         answer:
-          "Primary delivery is live Google Meet classes. We also offer online individual classes, group sessions, office/team training and customized workshops.",
+          "Mostly, yes. You can learn 1-to-1 or in a small group live on Google Meet (or Zoom if agreed), arrange team training for your organisation, or ask about campus learning in Gulshan-e-Iqbal, Karachi on request.",
       },
       {
         question: "How is the fee decided?",
@@ -286,7 +286,7 @@ export const courses: Course[] = [
     ],
     pricing: {
       mode: "starting-from",
-      displayLabel: "Starting from PKR 40,000",
+      displayLabel: "Indicative fee from PKR 40,000",
       startingAmount: 40000,
       currency: "PKR",
       note: "Final fee depends on training format, duration and customization.",
@@ -493,7 +493,7 @@ export const courses: Course[] = [
       {
         question: "Do you train teams on-site?",
         answer:
-          "Yes. Training is available through online individual classes, group sessions, office/team training and customized workshops.",
+          "Yes. Our instructor can train your staff at your premises in Karachi, or we run live sessions on Google Meet for teams anywhere — for example one to three days a week.",
       },
       {
         question: "Is there a fixed fee?",
@@ -761,7 +761,7 @@ export const courses: Course[] = [
     ],
     pricing: {
       mode: "starting-from",
-      displayLabel: "Starting from PKR 90,000",
+      displayLabel: "Indicative fee from PKR 90,000",
       startingAmount: 90000,
       currency: "PKR",
       note: "Fee may vary depending on course duration and training format.",
@@ -1002,14 +1002,14 @@ export const courses: Course[] = [
     ],
     pricing: {
       mode: "starting-from",
-      displayLabel: "Starting from PKR 50,000",
+      displayLabel: "Indicative fee from PKR 50,000",
       startingAmount: 50000,
       currency: "PKR",
     },
     seo: {
       title: "WordPress Course in Karachi & Online | WooCommerce Projects",
       description:
-        "Build a business website and a demo WooCommerce store in 6 to 8 weeks. Check the starting fee and ask about live online or scheduled Karachi campus training.",
+        "Build a business website and a demo WooCommerce store in 6 to 8 weeks. Check the starting fee and learn live online 1-to-1 or in a small group.",
       keywords: [
         "WordPress course Pakistan",
         "WooCommerce training",
@@ -1249,14 +1249,14 @@ export const courses: Course[] = [
     ],
     pricing: {
       mode: "starting-from",
-      displayLabel: "Starting from PKR 75,000",
+      displayLabel: "Indicative fee from PKR 75,000",
       startingAmount: 75000,
       currency: "PKR",
     },
     seo: {
       title: "Cloud & DevOps Course in Karachi | Linux and VPS Training",
       description:
-        "Practise Linux, VPS deployment, DNS, HTTPS and backups in 8 to 10 weeks. See the sample deployment lab and check campus or online training options.",
+        "Practise Linux, VPS deployment, DNS, HTTPS and backups in 8 to 10 weeks. See the sample deployment lab and learn 1-to-1 or in a small group live online.",
       keywords: [
         "DevOps course Pakistan",
         "Linux cloud training",
@@ -1481,7 +1481,7 @@ export const courses: Course[] = [
     ],
     pricing: {
       mode: "starting-from",
-      displayLabel: "Starting from PKR 50,000",
+      displayLabel: "Indicative fee from PKR 50,000",
       startingAmount: 50000,
       currency: "PKR",
     },

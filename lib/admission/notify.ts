@@ -1,6 +1,6 @@
 import { randomUUID } from "crypto";
 import type { AdmissionLead, AdminNotificationRecord } from "./lead";
-import { TRAINING_PREFERENCE_OPTIONS } from "./constants";
+import { describeTrainingPreference } from "./constants";
 import {
   canRetryAdminNotification,
   getAdminNotification,
@@ -24,12 +24,7 @@ export interface NotifyResult {
   error?: string;
 }
 
-function preferenceLabel(value: AdmissionLead["trainingPreference"]) {
-  return (
-    TRAINING_PREFERENCE_OPTIONS.find((option) => option.value === value)
-      ?.label ?? value
-  );
-}
+
 
 function escapeHtml(value: string): string {
   return value
@@ -112,7 +107,7 @@ export function buildAdminEmailHtml(lead: AdmissionLead): string {
     ["Course", lead.courseTitle],
     ["WhatsApp", lead.whatsapp],
     ["Email", lead.email || "—"],
-    ["Training preference", preferenceLabel(lead.trainingPreference)],
+    ["Training preference", describeTrainingPreference(lead)],
     ["Message", lead.message || "—"],
     ["Lead status", lead.leadStatus],
     ["Payment status", lead.paymentStatus],
@@ -182,7 +177,7 @@ export function buildAdminEmailText(lead: AdmissionLead): string {
     `Course: ${lead.courseTitle}`,
     `WhatsApp: ${lead.whatsapp}`,
     `Email: ${lead.email || "—"}`,
-    `Training preference: ${preferenceLabel(lead.trainingPreference)}`,
+    `Training preference: ${describeTrainingPreference(lead)}`,
     `Message: ${lead.message || "—"}`,
     `Lead status: ${lead.leadStatus}`,
     `Payment status: ${lead.paymentStatus}`,

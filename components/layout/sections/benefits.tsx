@@ -17,9 +17,9 @@ const benefitList: BenefitsProps[] = [
   },
   {
     icon: "Building2",
-    title: "Supported Learning Environments",
+    title: "Free Counselling, Personal Plan",
     description:
-      "Our Gulshan-e-Iqbal, Karachi campus offers equipped workspaces with internet, computers, and mentorship when cohorts are scheduled.",
+      "Every admission starts with free counselling. We match the course, format, platform and schedule to you — and campus learning in Gulshan-e-Iqbal is available on request.",
   },
   {
     icon: "Users",

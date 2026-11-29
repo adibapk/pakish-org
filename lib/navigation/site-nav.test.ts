@@ -26,15 +26,24 @@ describe("site navigation information architecture", () => {
     );
   });
 
-  it("includes campus, online, team training and workshops in the training group", () => {
+  it("leads the training group with online formats and keeps campus on request last", () => {
     assert.deepEqual(
       TRAINING_LINKS.map((link) => link.label),
-      ["Karachi Campus", "Live Online", "Team Training", "Free Workshops"]
+      [
+        "1-to-1 Live Online",
+        "Small Group Online",
+        "Team Training",
+        "Free Counselling",
+        "Free Workshops",
+        "Campus (on request)",
+      ]
     );
-    assert.equal(TRAINING_LINKS[0].href, "/campus/gulshan-e-iqbal");
-    assert.equal(TRAINING_LINKS[1].href, "/#learning-options");
+    assert.equal(TRAINING_LINKS[0].href, "/admission?training=live-online");
+    assert.equal(TRAINING_LINKS[1].href, "/admission?training=group-online");
     assert.equal(TRAINING_LINKS[2].href, "/admission?training=office-team");
-    assert.equal(TRAINING_LINKS[3].href, "/workshops");
+    assert.equal(TRAINING_LINKS[3].href, "/?subject=counselling#contact");
+    assert.equal(TRAINING_LINKS[4].href, "/workshops");
+    assert.equal(TRAINING_LINKS[5].href, "/campus/gulshan-e-iqbal");
   });
 
   it("keeps payment methods, FAQ, help, and apply in mobile support only", () => {

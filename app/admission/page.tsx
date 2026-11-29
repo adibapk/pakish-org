@@ -8,7 +8,7 @@ import { redirect } from "next/navigation";
 export const metadata = createPageMetadata({
   title: "Admissions | Pakish Institute",
   description:
-    "Apply for professional AI, web development, cloud and digital skills courses at Pakish Institute.",
+    "Apply free for AI, web development, cloud, freelancing and Business English training at Pakish Institute: 1-to-1 or small-group live online, team training, or campus learning on request.",
   path: "/admission",
   image: ogImagePath("admission"),
   absoluteTitle: true,
@@ -30,6 +30,7 @@ interface AdmissionPageProps {
     support?: string;
     interest?: string;
     prefill?: string;
+    training?: string;
   }>;
 }
 
@@ -80,6 +81,7 @@ export default async function AdmissionPage({ searchParams }: AdmissionPageProps
         <CourseAdmissionForm
           initialCourseSlug={courseSlug}
           initialMessage={params?.prefill}
+          initialTraining={params?.training}
         />
       )}
       <FooterSection />

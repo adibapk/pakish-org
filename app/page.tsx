@@ -15,9 +15,9 @@ import { WomensEmpowermentPreviewSection } from "@/components/layout/sections/wo
 import { createPageMetadata } from "@/lib/seo";
 
 export const metadata = createPageMetadata({
-  title: "Pakish Institute | IT & AI Courses in Karachi and Online",
+  title: "Pakish Institute | Live Online IT & AI Courses in Pakistan",
   description:
-    "Compare course fees, durations and projects at Pakish Institute. Study live online across Pakistan or ask about scheduled classes in Gulshan-e-Iqbal, Karachi.",
+    "Practical AI, web, cloud and freelancing skills at Pakish Institute: 1-to-1 or small-group live online classes, team training for organisations, and Karachi campus learning on request. Free counselling.",
   path: "/",
   image: "/og/home.png",
   absoluteTitle: true,

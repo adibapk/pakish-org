@@ -5,11 +5,22 @@
 import type { CourseSlug } from "@/lib/courses/types";
 import type { LeadPaymentStatus, LeadStatus } from "./lead";
 
+/**
+ * Delivery format chosen on the admission form.
+ * - live-online: 1-to-1 live online
+ * - group-online: small group live online
+ * - office-team: team / organisation training (online or at their premises)
+ * - in-center: campus learning on request (Gulshan-e-Iqbal)
+ * - home-onsite: legacy only — no longer offered on the form
+ */
 export type TrainingPreference =
   | "live-online"
+  | "group-online"
   | "in-center"
   | "office-team"
   | "home-onsite";
+
+export type PlatformPreference = "google-meet" | "zoom" | "other" | "not-sure";
 
 /** @deprecated Prefer LeadStatus from ./lead */
 export type AdmissionRequestStatus =
@@ -36,6 +47,8 @@ export interface AdmissionRequestPayload {
   courseSlug: CourseSlug;
   courseTitle: string;
   trainingPreference: TrainingPreference;
+  platformPreference?: PlatformPreference;
+  groupSize?: number;
   message?: string;
   submittedAt: string;
   source: "web-admission-form";

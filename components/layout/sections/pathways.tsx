@@ -82,9 +82,9 @@ export const PathwaysSection = () => {
           Ready to choose a practical starting point?
         </h3>
         <p className="mx-auto mt-3 max-w-2xl text-muted-foreground">
-          Whether you need fee details, campus directions, or a one-on-one
-          counseling call to choose the right course — our team is here to help
-          you start practical IT and AI training.
+          Not sure where to start? Tell us your interests and goals on WhatsApp
+          for free counselling — we will suggest a course, a format (1-to-1,
+          small group, team or campus) and a realistic plan.
         </p>
         <div className="mt-6 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button asChild size="lg">

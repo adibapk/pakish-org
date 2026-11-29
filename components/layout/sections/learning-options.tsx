@@ -7,105 +7,143 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
-import { TRAINING_OPTIONS } from "@/lib/courses/data";
+import {
+  COUNSELLING,
+  COUNSELLING_WHATSAPP_URL,
+  DELIVERY_FORMATS,
+  FEE_POLICY,
+  WORKSPACE_PERK,
+  type DeliveryFormatId,
+} from "@/lib/delivery-model";
 import { WORKSHOP_PATH } from "@/lib/workshops";
-import { ArrowRight, Building2, MapPin, Video } from "lucide-react";
+import {
+  ArrowRight,
+  Building2,
+  Check,
+  MapPin,
+  MessageCircle,
+  User,
+  Users,
+  type LucideIcon,
+} from "lucide-react";
 import Link from "next/link";
 
-const deliveryModes = [
-  {
-    icon: MapPin,
-    title: "Karachi Campus — Gulshan-e-Iqbal",
-    description:
-      "In-center training at our Gulshan-e-Iqbal campus on Main University Road when cohorts are scheduled.",
-    href: "/campus/gulshan-e-iqbal",
-    cta: "Visit Karachi Campus",
-  },
-  {
-    icon: Video,
-    title: "Live Online (Google Meet)",
-    description:
-      "Join live instructor-led sessions from anywhere in Pakistan — one-to-one, group, or team formats.",
-    href: "/admission",
-    cta: "Apply Online",
-  },
-  {
-    icon: Building2,
-    title: "Office / Team Training",
-    description:
-      "Customized workshops and team upskilling at your workplace or preferred location.",
-    href: "/admission?training=office-team",
-    cta: "Request Team Training",
-  },
-];
+const formatIcons: Record<DeliveryFormatId, LucideIcon> = {
+  "one-to-one": User,
+  "small-group": Users,
+  organisation: Building2,
+  campus: MapPin,
+};
 
 export const LearningOptionsSection = () => {
   return (
-    <section
-      id="learning-options"
-      className="w-full py-16 sm:py-24"
-    >
+    <section id="learning-options" className="w-full py-16 sm:py-24">
       <div className="container">
         <div className="mx-auto max-w-3xl text-center">
           <p className="mb-2 text-lg tracking-wider text-primary">
-            Training Options
+            Ways to Learn
           </p>
           <h2 className="mb-4 text-3xl font-bold md:text-4xl">
-            Learn On Campus, Online, or At Your Workplace
+            Learn 1-to-1, in a Small Group, or as a Team
           </h2>
           <p className="text-xl text-muted-foreground">
-            Choose the delivery format that fits your schedule, team, and
-            location — all programs use the same practical, project-based
-            approach.
+            Every learner is different, so we plan each admission case by case.
+            Choose the format that suits your goals, budget and schedule — we
+            agree the details with you during free counselling.
           </p>
         </div>
 
-        <div className="mt-12 grid gap-6 md:grid-cols-3">
-          {deliveryModes.map(({ icon: Icon, title, description, href, cta }) => (
-            <Card
-              key={title}
-              className="flex flex-col bg-background transition-shadow hover:shadow-md"
-            >
-              <CardHeader>
-                <div className="mb-4 inline-flex rounded-full bg-primary/10 p-3 ring-8 ring-primary/5">
-                  <Icon className="size-6 text-primary" aria-hidden="true" />
-                </div>
-                <CardTitle>{title}</CardTitle>
-                <CardDescription className="text-base">
-                  {description}
-                </CardDescription>
-              </CardHeader>
-              <CardContent className="flex-1" />
-              <CardFooter>
-                <Button asChild variant="secondary" className="w-full">
-                  <Link href={href}>
-                    {cta}
-                    <ArrowRight className="ml-2 size-4" />
-                  </Link>
-                </Button>
-              </CardFooter>
-            </Card>
-          ))}
+        <div className="mt-12 grid gap-6 md:grid-cols-2 xl:grid-cols-4">
+          {DELIVERY_FORMATS.map((format) => {
+            const Icon = formatIcons[format.id];
+            return (
+              <Card
+                key={format.id}
+                className="flex flex-col bg-background transition-shadow hover:shadow-md"
+              >
+                <CardHeader>
+                  <div className="mb-4 inline-flex w-fit rounded-full bg-primary/10 p-3 ring-8 ring-primary/5">
+                    <Icon className="size-6 text-primary" aria-hidden="true" />
+                  </div>
+                  <CardTitle>{format.title}</CardTitle>
+                  <p className="text-sm font-medium text-primary">
+                    {format.bestFor}
+                  </p>
+                  <CardDescription className="text-base">
+                    {format.description}
+                  </CardDescription>
+                </CardHeader>
+                <CardContent className="flex-1">
+                  <ul className="space-y-2 text-sm text-muted-foreground">
+                    {format.points.map((point) => (
+                      <li key={point} className="flex gap-2">
+                        <Check
+                          className="mt-0.5 size-4 shrink-0 text-primary"
+                          aria-hidden="true"
+                        />
+                        <span>{point}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </CardContent>
+                <CardFooter>
+                  <Button asChild variant="secondary" className="w-full">
+                    <Link href={format.href}>
+                      {format.cta}
+                      <ArrowRight className="ml-2 size-4" aria-hidden="true" />
+                    </Link>
+                  </Button>
+                </CardFooter>
+              </Card>
+            );
+          })}
+        </div>
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-2">
+          <div className="rounded-xl border border-secondary bg-card p-6">
+            <h3 className="text-xl font-semibold text-foreground">
+              {WORKSPACE_PERK.title}
+            </h3>
+            <p className="mt-2 text-muted-foreground">
+              {WORKSPACE_PERK.description}
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {WORKSPACE_PERK.personalGmailNote}
+            </p>
+          </div>
+          <div className="rounded-xl border border-secondary bg-card p-6">
+            <h3 className="text-xl font-semibold text-foreground">
+              {COUNSELLING.title}
+            </h3>
+            <p className="mt-2 text-muted-foreground">
+              {COUNSELLING.description}
+            </p>
+            <p className="mt-2 text-sm text-muted-foreground">
+              {FEE_POLICY.short} {FEE_POLICY.installments}
+            </p>
+            <Button asChild className="mt-4 w-full sm:w-auto">
+              <a
+                href={COUNSELLING_WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <MessageCircle className="mr-2 size-4" aria-hidden="true" />
+                {COUNSELLING.cta}
+              </a>
+            </Button>
+          </div>
         </div>
 
         <p className="mt-6 text-center text-sm">
           New to Pakish Institute?{" "}
-          <Link href={WORKSHOP_PATH} className="font-medium text-primary underline underline-offset-4">
+          <Link
+            href={WORKSHOP_PATH}
+            className="font-medium text-primary underline underline-offset-4"
+          >
             Try a free weekend workshop in Karachi
-          </Link>.
+          </Link>
+          .
         </p>
-
-        <div className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {TRAINING_OPTIONS.map(({ title, description }) => (
-            <div
-              key={title}
-              className="rounded-xl border border-border bg-muted/30 p-4 text-sm"
-            >
-              <p className="font-semibold text-foreground">{title}</p>
-              <p className="mt-1 text-muted-foreground">{description}</p>
-            </div>
-          ))}
-        </div>
       </div>
     </section>
   );

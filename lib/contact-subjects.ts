@@ -1,8 +1,9 @@
 export const CONTACT_SUBJECTS = {
+  counselling: "Free Counselling — Help Me Choose a Course",
   enrollment: "Course Enrollment / Fee Information",
   womensEmpowermentFeeSupport: "Women's Empowerment / Fee Support",
-  campusVisit: "Campus Visit - Gulshan-e-Iqbal, Karachi",
-  teamTraining: "Team / Office Training",
+  teamTraining: "Team / Organisation Training",
+  campusVisit: "Campus Learning or Visit - Gulshan-e-Iqbal, Karachi",
   womensEmpowermentGathering: "Women's Empowerment Gathering",
   lodhranFuturePlan: "Lodhran Future Campus — Register Interest",
 } as const;
@@ -12,6 +13,7 @@ export const CONTACT_SUBJECT_QUERY_MAP: Record<string, string> = {
   gathering: CONTACT_SUBJECTS.womensEmpowermentGathering,
   "womens-empowerment-gathering": CONTACT_SUBJECTS.womensEmpowermentGathering,
   enrollment: CONTACT_SUBJECTS.enrollment,
+  counselling: CONTACT_SUBJECTS.counselling,
   "fee-support": CONTACT_SUBJECTS.womensEmpowermentFeeSupport,
   campus: CONTACT_SUBJECTS.campusVisit,
   team: CONTACT_SUBJECTS.teamTraining,

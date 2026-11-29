@@ -39,23 +39,15 @@ export const karachiCampus: CampusData = {
   addressRegion: "Sindh",
   heroTitle: "IT & AI Courses in Gulshan-e-Iqbal, Karachi",
   heroSubtitle:
-    "Pakish Institute offers instructor-led IT training on Main University Road. Compare courses below, then ask admissions about the next Karachi cohort.",
+    "Prefer to learn face to face? Pakish Institute arranges in-person training at our Main University Road campus on request. Most learners study live online 1-to-1 or in small groups; tell us what suits you during free counselling.",
   aboutTitle: "About the Karachi Campus",
   aboutParagraphs: [
-    "Our Gulshan-e-Iqbal campus on Main University Road serves learners across Karachi with professional IT, AI, web development, cloud, and digital freelancing programs. Training is fee-based with transparent quotes; cohort schedules are confirmed during admission counseling.",
-    "Backed by Pakish Group since 1999, this campus offers equipped workspaces, mentor support, and live online and team training options for learners who need a different format.",
+    "Our Gulshan-e-Iqbal campus on Main University Road is the Karachi base of Pakish Institute, backed by Pakish Group since 1999. We use it for campus learning on request, free weekend workshops and in-person meetings with learners and organisations.",
+    "We plan every admission case by case. If you prefer in-person classes, tell us during free counselling — we arrange campus sessions when an instructor and a suitable time are available. Fees follow the same indicative approach as online learning and are confirmed in a written offer.",
   ],
-  needs: [
-    { item: "Laptops", quantity: "20" },
-    { item: "Tables" },
-    { item: "Chairs" },
-    { item: "Fans" },
-    { item: "Solar system components" },
-  ],
-  donated: ["5kVA Generator — contributed by Pakish Group"],
   metaTitle: "IT & AI Courses in Gulshan-e-Iqbal, Karachi | Pakish Institute",
   metaDescription:
-    "Professional AI, IT, web development and freelancing courses at Pakish Institute in Gulshan-e-Iqbal, Karachi. Live cohorts when scheduled.",
+    "Pakish Institute campus in Gulshan-e-Iqbal, Karachi: in-person AI, IT, web development and freelancing training on request, free weekend workshops, and free counselling.",
   primaryKeyword: "IT and AI courses in Gulshan-e-Iqbal Karachi",
   ogKey: "campus-gulshan-e-iqbal",
 };

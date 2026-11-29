@@ -37,3 +37,10 @@ Public pages: https://pakish.org/terms · https://pakish.org/refund-policy · ve
 ## Internal research note
 
 See `docs/legal/PAKISH_TERMS_AND_REFUND_REVIEW_DRAFT_2026-09-27.md` (updated in Prompt 24 branch). Do not expose that research note on public routes.
+
+
+## Update 2026-11-29 — flexible delivery model (policy version 2026-11-29)
+
+Owner decision: training is online-first and planned case by case after free counselling. Formats: 1-to-1 live online, small group live online (group discount), team/organisation training (on-site or online), campus learning in Gulshan-e-Iqbal on request. Website fees are indicative. Paid 1-to-1 and group packages include a Pakish Google Workspace account for the course period.
+
+Published changes: Terms §3–4 (indicative fees, formats, group-size rule, Workspace account), Payment & Cancellation §5 (group-size clause), Privacy (admission format data, Workspace accounts). Offers accepted under version 2026-09-27 remain governed by that version. Plan: `docs/plans/PHASE1_FLEXIBLE_DELIVERY_POLICY_SHIFT_PLAN.md`. Pakistan-qualified counsel review remains open.

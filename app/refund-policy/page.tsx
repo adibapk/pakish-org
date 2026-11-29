@@ -144,6 +144,15 @@ export default function RefundPolicyPage() {
                 and discuss an appropriate remedy. We will not silently
                 substitute a recorded course for promised live classes.
               </p>
+              <p className="mt-3">
+                For small-group training, the per-person fee depends on the
+                confirmed group size. If the group shrinks before training
+                starts, we may offer a revised fee or a 1-to-1 or different-group
+                option. A learner leaving a group after payment is a learner-side
+                cancellation under section 2; it does not by itself entitle the
+                remaining learners to a refund, and their agreed fee does not
+                increase without a new written offer they accept.
+              </p>
             </section>
 
             <section>

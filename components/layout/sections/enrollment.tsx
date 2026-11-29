@@ -12,15 +12,15 @@ import Link from "next/link";
 const steps = [
   {
     icon: MessageSquare,
-    title: "Apply & review",
+    title: "Free counselling & application",
     description:
-      "Apply without an invitation. Staff confirms course, fee, and format before you pay.",
+      "Message us on WhatsApp or apply without an invitation. We agree the course, format (1-to-1, group, team or campus), platform and schedule with you.",
   },
   {
     icon: CreditCard,
-    title: "Pay after confirmation",
+    title: "Written offer, then payment",
     description:
-      "Use listed payment methods only after fee instructions are confirmed, then share proof for review.",
+      "Website fees are indicative. You receive a dated written offer with your final fee, pay only after that, then share proof for review.",
   },
   {
     icon: UserCheck,

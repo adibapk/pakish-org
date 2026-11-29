@@ -68,6 +68,11 @@ export async function POST(request: Request) {
         courseSlug: parsed.data.courseSlug as CourseSlug,
         trainingPreference: parsed.data
           .trainingPreference as TrainingPreference,
+        platformPreference: parsed.data.platformPreference,
+        groupSize:
+          parsed.data.trainingPreference === "group-online"
+            ? parsed.data.groupSize
+            : undefined,
         message: parsed.data.message,
         discoverySource: parsed.data.discoverySource,
       },

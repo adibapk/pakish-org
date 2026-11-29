@@ -13,7 +13,7 @@ import Link from "next/link";
 export const metadata = createPageMetadata({
   title: "Terms of Training | Pakish Institute",
   description:
-    "Terms for Pakish Institute paid training: admission vs enrollment, written fee offers, live Google Meet classes, Academy access, learner conduct, and statutory rights.",
+    "Terms for Pakish Institute paid training: admission vs enrollment, written fee offers, 1-to-1, small-group and team formats, Pakish Workspace accounts, Academy access, learner conduct, and statutory rights.",
   path: "/terms",
   image: ogImagePath("terms"),
   absoluteTitle: true,
@@ -80,7 +80,7 @@ export default function TermsPage() {
                 Sindh Board of Technical Education affiliation, or regulator
                 approval on this website. Training location and contact details
                 appear on the public site (including Gulshan-e-Iqbal, Karachi,
-                for in-person formats when scheduled).
+                for campus learning arranged on request).
               </p>
             </section>
 
@@ -107,7 +107,9 @@ export default function TermsPage() {
                 known, final fee, payment instructions, and the policy version
                 that applies. Your clear written acceptance of that offer—not
                 the admission form alone—is the commercial acceptance step.
-                Marketing “starting from” prices are not your final fee.
+                Fees shown on the website are indicative and are not your final
+                fee; the final fee can be lower or higher depending on format,
+                duration, group size and customisation.
               </p>
             </section>
 
@@ -116,12 +118,50 @@ export default function TermsPage() {
                 4. How training is delivered
               </h2>
               <p className="mt-3">
+                We plan each admission case by case after counselling. Your
+                written offer states which format applies:
+              </p>
+              <ul className="mt-3 list-disc space-y-2 pl-6">
+                <li>
+                  <strong className="text-foreground">1-to-1 live online</strong>{" "}
+                  with a dedicated instructor.
+                </li>
+                <li>
+                  <strong className="text-foreground">Small group live online</strong>.
+                  The per-person fee is based on the confirmed group size. If
+                  the group becomes smaller before training starts, we may
+                  re-quote the fee and you can accept the new offer or not
+                  proceed; payments already made are handled under the Payment
+                  &amp; Cancellation Policy.
+                </li>
+                <li>
+                  <strong className="text-foreground">Team / organisation training</strong>{" "}
+                  at the client&apos;s premises or online, under the accepted
+                  proposal or statement of work.
+                </li>
+                <li>
+                  <strong className="text-foreground">Campus learning</strong>{" "}
+                  in Gulshan-e-Iqbal, Karachi, only when arranged on request and
+                  listed in your offer.
+                </li>
+              </ul>
+              <p className="mt-3">
                 Live online classes use Google Meet unless your written offer
-                states another platform. In-center (Karachi) or team/onsite
-                formats apply only when listed in your offer. A recording is
-                included only if the offer expressly says so. Missed live
-                sessions on the learner’s side are not treated as Pakish failing
-                to deliver the service.
+                states another platform, such as Zoom. A recording is included
+                only if the offer expressly says so. Missed live sessions on the
+                learner’s side are not treated as Pakish failing to deliver the
+                service.
+              </p>
+              <p className="mt-3">
+                <strong className="text-foreground">Pakish Workspace account.</strong>{" "}
+                When your offer includes it, Pakish creates a Google Workspace
+                account (for example yourname@pakish.org) for your training. The
+                account belongs to and is administered by Pakish, is for learning
+                and course communication only, and stays active for the period
+                stated in your offer (normally the course period plus 30 days).
+                Save any files you want to keep before it ends; afterwards the
+                account may be suspended and deleted. You may instead join with
+                your own Google account, without the Workspace account features.
               </p>
             </section>
 
