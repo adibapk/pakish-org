@@ -118,6 +118,16 @@ export default function RootLayout({
                     name: "Pakish Group",
                     foundingDate: "1999",
                   },
+                  slogan: "Hum parhatay nahi, sikhatay hain (We don't just teach. We build skills.)",
+                  knowsAbout: [
+                    "Generative AI",
+                    "AI productivity and automation",
+                    "Full stack web development",
+                    "WordPress and WooCommerce",
+                    "Cloud and DevOps",
+                    "Freelancing",
+                    "Business English",
+                  ],
                   areaServed: {
                     "@type": "Country",
                     name: "Pakistan",

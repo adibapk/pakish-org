@@ -16,7 +16,8 @@ Markdown versions of key pages are listed in the Markdown map at https://pakish.
 - [Terms of Training](https://pakish.org/terms): admission vs enrollment, written offers, conduct, and statutory rights (version 2026-11-29)
 - [Payment & Cancellation Policy](https://pakish.org/refund-policy): no change-of-mind refund after payment; remedies preserved if Pakish fails to deliver agreed training
 - [Women's Empowerment](https://pakish.org/womens-empowerment): gatherings, mentorship, and limited need-based fee support for eligible women
-- [Course fees](https://pakish.org/course-fees): indicative fees and durations (also in Roman Urdu at https://pakish.org/ur/course-fees)
+- [Course fees](https://pakish.org/course-fees): indicative fees and durations
+- Language versions: the main pages are also published in Roman Urdu (https://pakish.org/roman-urdu) and Urdu script (https://pakish.org/ur). English is the reference version for facts and policies.
 - [Gulshan-e-Iqbal campus](https://pakish.org/campus/gulshan-e-iqbal): campus learning on request and free weekend workshops in Karachi
 - [Insights](https://pakish.org/insights): practical guides about AI, careers, web, cloud, and freelancing in Pakistan
 - [Privacy notice](https://pakish.org/privacy): how admission and contact information is handled

@@ -21,12 +21,16 @@ export function CourseJsonLd({ course }: CourseJsonLdProps) {
     educationalLevel: course.level,
     teaches: course.learningOutcomes,
     about: course.tools,
+    inLanguage: "en-PK",
     offers: {
       "@type": "Offer",
       category: "Paid",
       url: `${SITE_URL}/admission?course=${course.slug}`,
-      description: course.pricing.displayLabel,
+      description: `${course.pricing.displayLabel ?? "Custom quote"}. Indicative; final fee confirmed in a written offer.`,
+      availability: "https://schema.org/InStock",
       ...(course.pricing.startingAmount && {
+        price: course.pricing.startingAmount,
+        priceCurrency: course.pricing.currency ?? "PKR",
         priceSpecification: {
           "@type": "PriceSpecification",
           minPrice: course.pricing.startingAmount,
@@ -35,17 +39,38 @@ export function CourseJsonLd({ course }: CourseJsonLdProps) {
       }),
     },
     ...(course.isoDuration && { timeRequired: course.isoDuration }),
-    ...(course.instructor && {
-      hasCourseInstance: {
+    hasCourseInstance: [
+      {
         "@type": "CourseInstance",
-        instructor: {
-          "@type": "Person",
-          name: course.instructor.name,
-          jobTitle: course.instructor.role,
-          image: absoluteUrl(course.instructor.image.src),
+        name: "1-to-1 or small group, live online",
+        courseMode: "Online",
+        location: { "@type": "VirtualLocation", url: "https://meet.google.com" },
+        ...(course.instructor && {
+          instructor: {
+            "@type": "Person",
+            name: course.instructor.name,
+            jobTitle: course.instructor.role,
+            image: absoluteUrl(course.instructor.image.src),
+          },
+        }),
+      },
+      {
+        "@type": "CourseInstance",
+        name: "Campus learning on request",
+        courseMode: "Onsite",
+        location: {
+          "@type": "Place",
+          name: "Pakish Institute, Gulshan-e-Iqbal campus",
+          address: {
+            "@type": "PostalAddress",
+            streetAddress: "Main University Road, Gulshan-e-Iqbal",
+            addressLocality: "Karachi",
+            addressRegion: "Sindh",
+            addressCountry: "PK",
+          },
         },
       },
-    }),
+    ],
   };
 
   const breadcrumbSchema = {

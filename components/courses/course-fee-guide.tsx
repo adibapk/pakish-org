@@ -1,6 +1,7 @@
 import { FooterSection } from "@/components/layout/sections/footer";
 import { getAllCourses, getCoursePath } from "@/lib/courses";
 import { absoluteUrl, createPageMetadata } from "@/lib/seo";
+import { languageAlternates, localizePath } from "@/lib/i18n/config";
 import type { Metadata } from "next";
 import Link from "next/link";
 
@@ -43,7 +44,7 @@ export function feeGuideMetadata(language: Language): Metadata {
     ...meta,
     alternates: {
       canonical: absoluteUrl(guide.path),
-      languages: { "en-PK": absoluteUrl(guides.en.path), "ur-Latn-PK": absoluteUrl(guides.ur.path), "x-default": absoluteUrl(guides.en.path) },
+      languages: languageAlternates("/course-fees"),
     },
     openGraph: { ...meta.openGraph, locale: language === "en" ? "en_PK" : "ur_PK" },
   };
@@ -56,7 +57,7 @@ export function CourseFeeGuide({ language }: { language: Language }) {
     <>
       <article lang={guide.lang} className="container mx-auto max-w-4xl space-y-8 px-4 py-12">
         <header className="space-y-4">
-          <Link href={other.path} hrefLang={other.lang} lang={other.lang} className="text-primary underline">{guide.switchLabel}</Link>
+          <Link href={language === "en" ? localizePath("/course-fees", "rur") : other.path} hrefLang={other.lang} lang={other.lang} className="text-primary underline">{guide.switchLabel}</Link>
           <h1 className="text-3xl font-bold sm:text-5xl">{guide.heading}</h1>
           <p className="max-w-3xl leading-relaxed">{guide.intro}</p>
         </header>

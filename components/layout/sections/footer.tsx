@@ -2,6 +2,8 @@ import { BrandLogo } from "@/components/brand/brand-logo";
 import { ACADEMY_LOGIN_URL } from "@/lib/academy";
 import { Badge } from "@/components/ui/badge";
 import { Separator } from "@/components/ui/separator";
+import { LOCALE_META, LOCALES, localizePath, type Locale } from "@/lib/i18n/config";
+import { SITE_COPY } from "@/lib/i18n/content";
 import Image from "next/image";
 import Link from "next/link";
 
@@ -29,18 +31,39 @@ const socialLinks = [
   },
 ];
 
-export const FooterSection = () => {
+export const FooterSection = ({ locale = "en" }: { locale?: Locale }) => {
+  const copy = SITE_COPY[locale].footer;
   return (
     <footer id="footer" className="mt-8 w-full border-t border-border bg-secondary/60 py-14 sm:py-16">
       <div className="container">
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-8">
           <div className="sm:col-span-2">
             <BrandLogo href="/" imageClassName="h-12" />
-            <p className="mt-4 text-muted-foreground max-w-sm">
-              Practical IT &amp; AI skills across Pakistan — 1-to-1 and
-              small-group live online, team training, and campus learning in
-              Gulshan-e-Iqbal, Karachi on request.
+            <p
+              lang={LOCALE_META[locale].htmlLang}
+              dir={LOCALE_META[locale].dir}
+              className={locale === "ur" ? "font-urdu mt-4 max-w-sm text-muted-foreground" : "mt-4 max-w-sm text-muted-foreground"}
+            >
+              {copy.tagline}
             </p>
+            <nav aria-label="Language" className="mt-4 flex flex-wrap gap-3 text-sm">
+              {LOCALES.map((option) => (
+                <Link
+                  key={option}
+                  href={localizePath("/", option)}
+                  hrefLang={LOCALE_META[option].hreflang}
+                  lang={LOCALE_META[option].htmlLang}
+                  className={option === "ur" ? "font-urdu text-link underline-offset-4 hover:underline" : "text-link underline-offset-4 hover:underline"}
+                >
+                  {LOCALE_META[option].label}
+                </Link>
+              ))}
+            </nav>
+            {locale !== "en" && (
+              <p lang={LOCALE_META[locale].htmlLang} dir={LOCALE_META[locale].dir} className={locale === "ur" ? "font-urdu mt-3 text-xs text-muted-foreground" : "mt-3 text-xs text-muted-foreground"}>
+                {copy.legalNote}
+              </p>
+            )}
             <div className="mt-6">
               <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">
                 Authorized Partner

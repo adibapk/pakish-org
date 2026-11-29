@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { isLocalizedBasePath, languageAlternates } from "@/lib/i18n/config";
 import { SITE_LOGO } from "@/lib/site-icons";
 import { WORKSHOP_PATH } from "@/lib/workshops";
 
@@ -23,7 +24,6 @@ export const STATIC_ROUTES = [
   { path: "/help/students", updatedAt: "2026-11-29", changeFrequency: "monthly" as const, priority: 0.85 },
   { path: "/help/teachers", updatedAt: "2026-09-27", changeFrequency: "monthly" as const, priority: 0.6 },
   { path: "/course-fees", updatedAt: "2026-11-29", changeFrequency: "monthly" as const, priority: 0.8 },
-  { path: "/ur/course-fees", updatedAt: "2026-11-29", changeFrequency: "monthly" as const, priority: 0.75 },
   { path: "/courses", updatedAt: "2026-11-29", changeFrequency: "weekly" as const, priority: 0.95 },
   { path: "/insights", updatedAt: "2026-11-27", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/campus/gulshan-e-iqbal", updatedAt: "2026-11-29", changeFrequency: "monthly" as const, priority: 0.85 },
@@ -79,6 +79,7 @@ export function createPageMetadata({
     authors: authors?.map((name) => ({ name })),
     alternates: {
       canonical: url,
+      ...(isLocalizedBasePath(path) && { languages: languageAlternates(path) }),
     },
     openGraph: {
       title,

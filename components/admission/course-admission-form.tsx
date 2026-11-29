@@ -100,13 +100,17 @@ interface CourseAdmissionFormProps {
   initialCourseSlug?: string;
   initialMessage?: string;
   initialTraining?: string;
+  /** Rendered inside a localized page that already has its own H1. */
+  embedded?: boolean;
 }
 
 export function CourseAdmissionForm({
   initialCourseSlug,
   initialMessage,
   initialTraining,
+  embedded = false,
 }: CourseAdmissionFormProps) {
+  const HeadingTag = embedded ? "h2" : "h1";
   const courses = useMemo(() => getAllCourses(), []);
   const validInitial = getCourseBySlug(initialCourseSlug ?? "")?.slug;
 
@@ -257,9 +261,9 @@ export function CourseAdmissionForm({
             <p className="mb-2 text-lg tracking-wider text-primary">
               Admission
             </p>
-            <h1 className="text-3xl font-bold md:text-5xl">
+            <HeadingTag className="text-3xl font-bold md:text-5xl">
               {ADMISSION_PAGE_COPY.heroHeading}
-            </h1>
+            </HeadingTag>
             <p className="mt-4 text-lg text-muted-foreground">
               {ADMISSION_PAGE_COPY.heroDescription}
             </p>

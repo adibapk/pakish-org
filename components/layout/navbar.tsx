@@ -25,6 +25,9 @@ import {
   SheetTrigger,
 } from "../ui/sheet";
 import { ToggleTheme } from "./toogle-theme";
+import { LanguageSwitcher } from "./language-switcher";
+import { localizePath, parseLocalePath } from "@/lib/i18n/config";
+import { SITE_COPY } from "@/lib/i18n/content";
 import { cn } from "@/lib/utils";
 import { ACADEMY_LOGIN_URL } from "@/lib/academy";
 import {
@@ -112,6 +115,8 @@ export const Navbar = () => {
   const [isOpen, setIsOpen] = React.useState(false);
   const pathname = usePathname();
   const closeMenu = React.useCallback(() => setIsOpen(false), []);
+  const { locale } = parseLocalePath(pathname || "/");
+  const navCopy = SITE_COPY[locale].nav;
 
   return (
     <header
@@ -199,8 +204,9 @@ export const Navbar = () => {
         </NavigationMenu>
 
         <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
-          <Button asChild size="sm" className="h-9 px-3 text-sm font-semibold">
-            <Link href="/admission">Apply</Link>
+          <LanguageSwitcher className="hidden sm:flex" />
+          <Button asChild size="sm" className={cn("h-9 px-3 text-sm font-semibold", locale === "ur" && "font-urdu")}>
+            <Link href={localizePath("/admission", locale)}>{navCopy.apply}</Link>
           </Button>
           <ToggleTheme />
           <div className="lg:hidden">
@@ -228,6 +234,7 @@ export const Navbar = () => {
                     </SheetTitle>
                   </SheetHeader>
 
+                  <LanguageSwitcher className="mb-4 w-fit sm:hidden" />
                   <nav className="flex flex-col gap-4 px-1" aria-label="Mobile">
                     <section>
                       <p className="mb-1 px-3 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
