@@ -12,3 +12,12 @@ Status: provisional (local) · Date: 2026-11-29
 
 ## Live
 - Added after deploy (see commit message / next section).
+
+## Live (pakish.org, 2026-11-29 ~13:20 UTC)
+- Deploys: 2de76a5 (agents), 9ec62c7 (design), 3064f79 (i18n + schema) all succeeded.
+- 200: /, /roman-urdu, /ur, /roman-urdu/courses, /ur/courses/ai-productivity, /roman-urdu/course-fees, /ur/course-fees, /ur/campus/gulshan-e-iqbal, /roman-urdu/admission, /ai-agents, agent card, sitemap.xml, sitemap.md, llms.txt.
+- /ur emits hreflang en-PK, ur-Latn-PK, ur-PK, x-default; exactly one H1.
+- English course page JSON-LD has CourseInstance Online + Onsite.
+- sitemap.xml lists 48 Roman Urdu URL references (entries + alternates).
+- A2A live call "Which course for freelancing?" → skill course-recommendation.
+- Status: completed for Phases A–D. Limitation: no engine citation or agent adoption is claimed; the weekly report will show real usage.

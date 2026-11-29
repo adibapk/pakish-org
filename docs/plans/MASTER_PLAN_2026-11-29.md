@@ -1,5 +1,7 @@
 # Pakish.org master plan — AI agents, redesign, three languages, SEO/GEO
 
+Status: Phases A–D live on 2026-11-29 (commits 2de76a5, 9ec62c7, 3064f79). Next: Phase C2 — translate navbar menus, admission form labels, help, workshops, Women's Empowerment and legal summaries.
+
 Date: 2026-11-29 · Decision authority: delegated by the owner ("decide as if you owned the project") · Deploy target: production (`master` auto-deploys)
 
 ## Roman Urdu khulasa
@@ -38,7 +40,7 @@ Owner decision: the current shadcn landing template looks generic. I will use Cl
 ## Phase C — English, Roman Urdu, Urdu (Nastaliq)
 
 - URLs: English stays at root (no SEO loss). Roman Urdu at `/roman-urdu/...` (descriptive, matches how people search). Urdu script at `/ur/...` with `dir="rtl"`.
-- The existing Roman Urdu fee page `/ur/course-fees` moves to `/roman-urdu/course-fees` with a 301 redirect, so `/ur` can mean Urdu script.
+- `/ur/course-fees` now serves Urdu script (no redirect, so the URL keeps its history); the Roman Urdu fee guide lives at `/roman-urdu/course-fees`.
 - hreflang on every translated page: `en-PK`, `ur-Latn-PK` (Roman Urdu), `ur-PK` (Urdu script), `x-default` → English. Self-referencing canonicals per language.
 - Language selector in the header (and footer) that links to the same page in the other language and remembers the choice.
 - Scope, in order: home, courses index, all 7 course pages (overview, outcomes, audience, FAQ, fees; tool names and lesson titles stay in English where that is how learners search), course fees, ways to learn and admission, campus, workshops, help for students, Women's Empowerment, contact, AI agents summary. Legal pages get a translated summary that links to the binding English text. Insight articles stay English for now (marked as a later phase).
