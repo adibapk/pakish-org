@@ -88,6 +88,7 @@ const formSchema = z.object({
         !value || (/^\d+$/.test(value) && Number(value) >= 2 && Number(value) <= 200),
       { message: "Enter a group size between 2 and 200." }
     ),
+  wantsCounselling: z.boolean().optional(),
   message: z.string().optional(),
   discoverySource: z.union([z.enum(DISCOVERY_SOURCES), z.literal("")]).optional(),
   website: z.string().optional(),
@@ -127,6 +128,7 @@ export function CourseAdmissionForm({
         | undefined,
       platformPreference: "",
       groupSize: "",
+      wantsCounselling: false,
       message: initialMessage ?? "",
       discoverySource: "",
       website: "",
@@ -173,6 +175,7 @@ export function CourseAdmissionForm({
             values.trainingPreference === "group-online" && values.groupSize
               ? Number(values.groupSize)
               : undefined,
+          wantsCounselling: values.wantsCounselling || undefined,
           message: values.message?.trim() || undefined,
           discoverySource: values.discoverySource || undefined,
           website: values.website || "",
@@ -202,6 +205,7 @@ export function CourseAdmissionForm({
           values.trainingPreference === "group-online" && values.groupSize
             ? Number(values.groupSize)
             : undefined,
+        wantsCounselling: values.wantsCounselling || undefined,
         message: values.message?.trim() || undefined,
         submittedAt: data.createdAt || new Date().toISOString(),
         source: "web-admission-form",
@@ -518,6 +522,27 @@ export function CourseAdmissionForm({
                     )}
                   />
                 )}
+
+                <FormField
+                  control={form.control}
+                  name="wantsCounselling"
+                  render={({ field }) => (
+                    <FormItem>
+                      <label className="flex items-start gap-3 text-sm">
+                        <input
+                          type="checkbox"
+                          className="mt-1 size-4 accent-primary"
+                          checked={Boolean(field.value)}
+                          onChange={(event) => field.onChange(event.target.checked)}
+                        />
+                        <span>
+                          I&apos;d like a free counselling call to help me choose
+                          the right course and format.
+                        </span>
+                      </label>
+                    </FormItem>
+                  )}
+                />
 
                 <FormField
                   control={form.control}

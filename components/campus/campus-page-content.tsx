@@ -106,7 +106,7 @@ export function CampusPageContent({ campus }: CampusPageContentProps) {
           </h2>
           <p className="mx-auto mb-10 max-w-2xl text-center text-muted-foreground">
             Equipment contributions help us maintain a fully functional learning
-            environment for scheduled cohorts at the {campus.shortName} campus.
+            environment for in-person sessions at the {campus.shortName} campus.
           </p>
 
           <div className="flex flex-col gap-6 md:flex-row">

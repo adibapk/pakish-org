@@ -122,6 +122,7 @@ export async function createAdmissionLead(
     trainingPreference: input.trainingPreference,
     platformPreference: input.platformPreference,
     groupSize: input.groupSize,
+    wantsCounselling: input.wantsCounselling,
     message: input.message?.trim() || undefined,
     discoverySource: input.discoverySource,
     createdAt: now,

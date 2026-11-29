@@ -19,7 +19,7 @@ export const STUDENT_JOURNEY_STATES = [
     id: "review",
     title: "Admission review",
     summary:
-      "Staff reviews your lead, confirms the course, fee, format, and cohort options, and contacts you.",
+      "Staff contact you for free counselling and agree the course, format (1-to-1, small group, team or campus on request), platform, schedule and fee with you.",
   },
   {
     id: "fee-confirmation",
@@ -49,7 +49,7 @@ export const STUDENT_JOURNEY_STATES = [
     id: "enrollment",
     title: "Enrollment & course access",
     summary:
-      "You are enrolled in the correct Academy course and receive schedule or live-class instructions when your cohort starts.",
+      "You are enrolled in the correct Academy course and receive schedule or live-class instructions when your class or group starts.",
   },
 ] as const;
 
@@ -165,7 +165,7 @@ export const STUDENT_GUIDE_SECTIONS: HelpGuideSection[] = [
     title: "7. Finding your course and class materials",
     body: [
       "After enrollment, open Academy and look for your assigned course in your learner home.",
-      "Live-class links, recordings, and assignments appear only when your instructor publishes them for your cohort.",
+      "Live-class links, recordings, and assignments appear only when your instructor publishes them for your class or group.",
     ],
     status: "not-yet-verified",
   },
@@ -237,7 +237,7 @@ export const TEACHER_GUIDE_SECTIONS: HelpGuideSection[] = [
     id: "live-class",
     title: "4. Live-class communication",
     body: [
-      "Share Google Meet links through the channel staff designates for your cohort.",
+      "Share Google Meet links through the channel staff designates for your class or group.",
       "Obtain recording consent before recording learners. See internal LIVE_CLASS_SOP for staff-owned detail.",
     ],
   },

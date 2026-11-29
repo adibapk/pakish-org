@@ -73,6 +73,7 @@ export interface AdmissionLead extends AdmissionLeadLifecycle {
   trainingPreference: TrainingPreference;
   platformPreference?: PlatformPreference;
   groupSize?: number;
+  wantsCounselling?: boolean;
   discoverySource?: DiscoverySource;
   message?: string;
   createdAt: string;
@@ -106,6 +107,7 @@ export interface CreateAdmissionLeadInput {
   trainingPreference: TrainingPreference;
   platformPreference?: PlatformPreference;
   groupSize?: number;
+  wantsCounselling?: boolean;
   discoverySource?: DiscoverySource;
   message?: string;
   enrollmentType?: string;

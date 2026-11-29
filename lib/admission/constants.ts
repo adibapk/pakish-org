@@ -68,12 +68,14 @@ export function describeTrainingPreference(lead: {
   trainingPreference: TrainingPreference;
   platformPreference?: PlatformPreference;
   groupSize?: number;
+  wantsCounselling?: boolean;
 }): string {
   const parts = [trainingPreferenceLabel(lead.trainingPreference)];
   if (lead.groupSize) parts.push(`group of ${lead.groupSize}`);
   if (lead.platformPreference) {
     parts.push(`platform: ${PLATFORM_PREFERENCE_LABELS[lead.platformPreference]}`);
   }
+  if (lead.wantsCounselling) parts.push("wants free counselling first");
   return parts.join(" · ");
 }
 

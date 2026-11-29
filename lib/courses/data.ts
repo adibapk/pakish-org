@@ -769,7 +769,7 @@ export const courses: Course[] = [
     seo: {
       title: "Full Stack Web Development Course in Karachi & Online | Pakish",
       description:
-        "Build and deploy a React and Next.js project in 12 to 16 weeks. Explore the syllabus, starting fee and live training options at Pakish Institute.",
+        "Build and deploy a React and Next.js project in 12 to 16 weeks. Explore the syllabus, indicative fee and 1-to-1 or small-group live online options at Pakish Institute.",
       keywords: [
         "full stack web development course",
         "Next.js course Pakistan",
@@ -1009,7 +1009,7 @@ export const courses: Course[] = [
     seo: {
       title: "WordPress Course in Karachi & Online | WooCommerce Projects",
       description:
-        "Build a business website and a demo WooCommerce store in 6 to 8 weeks. Check the starting fee and learn live online 1-to-1 or in a small group.",
+        "Build a business website and a demo WooCommerce store in 6 to 8 weeks. Check the indicative fee and learn live online 1-to-1 or in a small group.",
       keywords: [
         "WordPress course Pakistan",
         "WooCommerce training",
@@ -1488,7 +1488,7 @@ export const courses: Course[] = [
     seo: {
       title: "AI Freelancing Course in Karachi & Online | Pakish Institute",
       description:
-        "Create a sample freelance proposal, portfolio case study and client handover in 4 to 6 weeks. Check the starting fee and available training formats.",
+        "Create a sample freelance proposal, portfolio case study and client handover in 4 to 6 weeks. Check the indicative fee and learn 1-to-1 or in a small group online.",
       keywords: [
         "AI freelancing course",
         "digital freelancing Pakistan",

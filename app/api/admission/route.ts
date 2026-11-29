@@ -73,6 +73,7 @@ export async function POST(request: Request) {
           parsed.data.trainingPreference === "group-online"
             ? parsed.data.groupSize
             : undefined,
+        wantsCounselling: parsed.data.wantsCounselling,
         message: parsed.data.message,
         discoverySource: parsed.data.discoverySource,
       },

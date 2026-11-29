@@ -113,7 +113,7 @@ export default function RefundPolicyPage() {
               </h2>
               <p className="mt-3">
                 Staff may, at Pakish&apos;s discretion, offer a transfer to
-                another suitable cohort or course. A transfer is not a cash
+                another suitable class, group or course. A transfer is not a cash
                 refund and does not replace a monetary remedy when applicable
                 law requires one.
               </p>
@@ -124,13 +124,13 @@ export default function RefundPolicyPage() {
                 4. If Pakish cancels or fails to deliver
               </h2>
               <p className="mt-3">
-                If Pakish cancels your cohort, fails to provide the agreed
+                If Pakish cancels your training, fails to provide the agreed
                 training, materially misrepresents it, or provides a faulty
                 service, the change-of-mind rule does not apply. We will assess
                 the remedy required by applicable law (which may include a
                 refund, price reduction, or other relief). We do not limit you
                 to “credit only” when the law requires a different remedy. A
-                replacement cohort is offered only if you accept it.
+                replacement class or group is offered only if you accept it.
               </p>
             </section>
 

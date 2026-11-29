@@ -31,6 +31,13 @@ const nextConfig = {
         source: "/favicon.ico",
         destination: "/favicon-48x48.svg",
       },
+      // Markdown twins for AI agents (see lib/agents/markdown.ts)
+      { source: "/index.md", destination: "/md" },
+      { source: "/sitemap.md", destination: "/md/sitemap" },
+      { source: "/courses.md", destination: "/md/courses" },
+      { source: "/course-fees.md", destination: "/md/course-fees" },
+      { source: "/ai-agents.md", destination: "/md/ai-agents" },
+      { source: "/courses/:slug.md", destination: "/md/courses/:slug" },
     ];
   },
   images: {

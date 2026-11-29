@@ -40,6 +40,7 @@ export const createAdmissionSchema = z.object({
         : Number(value),
     z.number().int().min(2).max(200).optional()
   ),
+  wantsCounselling: z.boolean().optional(),
   discoverySource: z.enum(DISCOVERY_SOURCES).optional(),
   message: z.preprocess(
     (value) => (value === "" || value === null ? undefined : value),

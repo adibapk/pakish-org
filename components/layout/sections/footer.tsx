@@ -15,6 +15,7 @@ const quickLinks = [
   { href: ACADEMY_LOGIN_URL, label: "Academy Login" },
   { href: "/insights", label: "Insights" },
   { href: "/privacy", label: "Privacy" },
+  { href: "/ai-agents", label: "AI Agents & A2A" },
   { href: "/terms", label: "Terms" },
   { href: "/refund-policy", label: "Payment & Cancellation" },
   { href: "/#contact", label: "Contact" },

@@ -30,6 +30,10 @@ describe("flexible delivery formats", () => {
       }),
       "Small group live online · group of 4 · platform: Zoom"
     );
+    assert.match(
+      describeTrainingPreference({ trainingPreference: "live-online", wantsCounselling: true }),
+      /wants free counselling first/
+    );
   });
 
   it("only asks for an online platform on online formats", () => {

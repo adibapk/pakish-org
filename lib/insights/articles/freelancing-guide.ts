@@ -216,7 +216,7 @@ export const freelancingGuideArticle: InsightArticle = {
     {
       type: "p",
       content:
-        "Build a proposal and portfolio in the [AI freelancing course](/courses/ai-freelancing), or practise delivering an online shop in the [WordPress and WooCommerce course](/courses/wordpress-woocommerce). You can [compare course fees](/course-fees) before asking admissions about a cohort.",
+        "Build a proposal and portfolio in the [AI freelancing course](/courses/ai-freelancing), or practise delivering an online shop in the [WordPress and WooCommerce course](/courses/wordpress-woocommerce). You can [compare course fees](/course-fees) and ask for free counselling on 1-to-1 or small-group classes.",
     },
   ],
   faq: [

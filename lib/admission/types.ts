@@ -49,6 +49,7 @@ export interface AdmissionRequestPayload {
   trainingPreference: TrainingPreference;
   platformPreference?: PlatformPreference;
   groupSize?: number;
+  wantsCounselling?: boolean;
   message?: string;
   submittedAt: string;
   source: "web-admission-form";

@@ -147,24 +147,24 @@ export const curriculumTracks: CurriculumTrack[] = [
 export const learningModes: LearningMode[] = [
   {
     icon: "MapPin",
-    title: "Karachi Campus — Gulshan-e-Iqbal",
+    title: "Campus Learning — Gulshan-e-Iqbal (on request)",
     description:
-      "In-center training at our Gulshan-e-Iqbal campus on Main University Road with mentors, computers, and high-speed internet when cohorts are scheduled.",
+      "Face-to-face training at our Gulshan-e-Iqbal campus on Main University Road, arranged on request when an instructor and suitable timing are available.",
     href: "/campus/gulshan-e-iqbal",
-    cta: "Visit Karachi Campus",
+    cta: "Ask About Campus Learning",
   },
   {
     icon: "Video",
-    title: "Live Online (Google Meet)",
+    title: "Live Online — 1-to-1 or Small Group",
     description:
-      "Join live instructor-led sessions from anywhere in Pakistan — one-to-one, group, or team formats.",
+      "Live instructor-led sessions on Google Meet (or Zoom if agreed) from anywhere — 1-to-1, or a small group that pays less per person.",
     cta: "Apply Online",
   },
   {
     icon: "Building2",
-    title: "Office / Team Training",
+    title: "Team & Organisation Training",
     description:
-      "Customized workshops and team upskilling at your workplace or preferred location.",
+      "AI and digital-skills training for your staff, at your premises or live online.",
     cta: "Request Team Training",
   },
 ];

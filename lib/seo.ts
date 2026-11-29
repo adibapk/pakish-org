@@ -28,6 +28,7 @@ export const STATIC_ROUTES = [
   { path: "/insights", updatedAt: "2026-11-27", changeFrequency: "weekly" as const, priority: 0.9 },
   { path: "/campus/gulshan-e-iqbal", updatedAt: "2026-11-29", changeFrequency: "monthly" as const, priority: 0.85 },
   { path: "/privacy", updatedAt: "2026-11-29", changeFrequency: "yearly" as const, priority: 0.3 },
+  { path: "/ai-agents", updatedAt: "2026-11-29", changeFrequency: "monthly" as const, priority: 0.6 },
   {
     path: "/womens-empowerment",
     updatedAt: "2026-11-19",
