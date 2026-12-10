@@ -1,0 +1,9 @@
+# Public Markdown versions are listed at https://pakish.org/sitemap.md
+User-Agent: *
+Allow: /
+Disallow: /admin
+Disallow: /admin/
+Disallow: /api/admin
+
+Host: https://pakish.org
+Sitemap: https://pakish.org/sitemap.xml
