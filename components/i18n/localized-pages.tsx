@@ -298,7 +298,12 @@ export function LocalizedCoursePage({ locale, slug }: { locale: L; slug: CourseS
       { "@type": "CourseInstance", courseMode: "Onsite", location: { "@type": "Place", name: "Pakish Institute, Gulshan-e-Iqbal", address: { "@type": "PostalAddress", streetAddress: "Main University Road, Gulshan-e-Iqbal", addressLocality: "Karachi", addressRegion: "Sindh", addressCountry: "PK" } } },
     ],
     ...(course.pricing.startingAmount && {
-      offers: { "@type": "Offer", category: "Paid", price: course.pricing.startingAmount, priceCurrency: "PKR", url: `${SITE}${localizePath("/admission", locale)}?course=${slug}`, availability: "https://schema.org/InStock" },
+      offers: {
+        "@type": "Offer",
+        category: "Paid",
+        url: `${SITE}${localizePath("/admission", locale)}?course=${slug}`,
+        description: `${copy.courses.indicativeFee}: ${feeLabel(course, locale)}. ${copy.hero.reassurance}`,
+      },
     }),
   };
   return (
