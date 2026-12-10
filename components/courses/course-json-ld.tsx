@@ -26,17 +26,7 @@ export function CourseJsonLd({ course }: CourseJsonLdProps) {
       "@type": "Offer",
       category: "Paid",
       url: `${SITE_URL}/admission?course=${course.slug}`,
-      description: `${course.pricing.displayLabel ?? "Custom quote"}. Indicative; final fee confirmed in a written offer.`,
-      availability: "https://schema.org/InStock",
-      ...(course.pricing.startingAmount && {
-        price: course.pricing.startingAmount,
-        priceCurrency: course.pricing.currency ?? "PKR",
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: course.pricing.startingAmount,
-          priceCurrency: course.pricing.currency ?? "PKR",
-        },
-      }),
+      description: `${course.pricing.displayLabel ?? "Custom quote"}. We confirm the final fee in writing after free counselling.`,
     },
     ...(course.isoDuration && { timeRequired: course.isoDuration }),
     hasCourseInstance: [
