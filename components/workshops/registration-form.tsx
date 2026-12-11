@@ -6,7 +6,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import type { Locale } from "@/lib/i18n/config";
+import { localizePath, type Locale } from "@/lib/i18n/config";
 import { WORKSHOP_COPY, formatWorkshopDayLocalized } from "@/lib/i18n/workshops";
 import {
   aiExperienceLevels,
@@ -50,6 +50,57 @@ function RadioGroup({
   );
 }
 
+function WorkshopCourseOptions({
+  locale,
+  sessions,
+}: {
+  locale: Locale;
+  sessions?: string[];
+}) {
+  const copy = WORKSHOP_COPY[locale];
+  const courses = [
+    {
+      slug: "ai-productivity",
+      title: copy.continueAi,
+      description: copy.continueAiText,
+      sessions: ["ai"],
+    },
+    {
+      slug: "business-english-professional-communication",
+      title: copy.continueEnglish,
+      description: copy.continueEnglishText,
+      sessions: ["english", "nlp"],
+    },
+  ].filter((course) => !sessions || course.sessions.some((id) => sessions.includes(id)));
+
+  return (
+    <section id="course-options" aria-labelledby="continue-learning" className="scroll-mt-28 rounded-2xl border bg-card p-5 sm:p-8">
+      <h2 id="continue-learning" className="text-xl font-bold">{copy.continueTitle}</h2>
+      <p className="mt-2 text-sm text-muted-foreground">{copy.courseInquiryNote}</p>
+      <ul className="mt-5 space-y-4">
+        {courses.map(({ slug, title, description }) => (
+          <li key={slug} className="rounded-xl border p-4">
+            <h3 className="font-semibold">
+              <Link className="text-primary underline underline-offset-4" href={localizePath(`/courses/${slug}`, locale)}>
+                {title}
+              </Link>
+            </h3>
+            <p className="mt-1.5 text-sm text-muted-foreground">{description}</p>
+            <Button asChild variant="outline" className="mt-3 h-auto min-h-10 whitespace-normal text-start">
+              <Link href={`${localizePath("/admission", locale)}?course=${slug}`}>
+                {copy.courseInquiry}<span className="sr-only"> {title}</span>
+              </Link>
+            </Button>
+          </li>
+        ))}
+      </ul>
+      <Link className="mt-4 inline-block text-sm text-primary underline underline-offset-4" href={localizePath("/course-fees", locale)}>
+        {copy.compareFees}
+      </Link>
+    </section>
+  );
+}
+
 export function WorkshopRegistrationForm({ dates, locale = "en" }: { dates: string[]; locale?: Locale }) {
   const t = WORKSHOP_COPY[locale].form;
   const sessionTitles = WORKSHOP_COPY[locale].sessions;
@@ -57,14 +108,14 @@ export function WorkshopRegistrationForm({ dates, locale = "en" }: { dates: stri
   const dayLabel = (date: string) => (locale === "en" ? formatWorkshopDay(date) : formatWorkshopDayLocalized(date, locale));
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
-  const [registeredDate, setRegisteredDate] = useState("");
+  const [registration, setRegistration] = useState<{ date: string; sessions: string[] } | null>(null);
   const retry = useRef<{ body: string; id: string } | null>(null);
   const pendingRequest = useRef(false);
   const successHeading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
-    if (registeredDate) successHeading.current?.focus();
-  }, [registeredDate]);
+    if (registration) successHeading.current?.focus();
+  }, [registration]);
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -73,7 +124,7 @@ export function WorkshopRegistrationForm({ dates, locale = "en" }: { dates: stri
     const form = event.currentTarget;
     const data = new FormData(form);
     const field = (name: string) => String(data.get(name) ?? "").trim();
-    const sessions = data.getAll("sessions");
+    const sessions = data.getAll("sessions").map(String);
     if (field("fullName").length < 2) {
       setError(t.errors.name);
       form.querySelector<HTMLInputElement>('[name="fullName"]')?.focus();
@@ -125,7 +176,7 @@ export function WorkshopRegistrationForm({ dates, locale = "en" }: { dates: stri
         setError(locale === "en" ? result.error || t.errors.generic : t.errors.generic);
         return;
       }
-      setRegisteredDate(preferredDate);
+      setRegistration({ date: preferredDate, sessions });
     } catch {
       setError(t.errors.generic);
     } finally {
@@ -134,20 +185,23 @@ export function WorkshopRegistrationForm({ dates, locale = "en" }: { dates: stri
     }
   }
 
-  if (registeredDate) {
+  if (registration) {
     return (
-      <section id="registration" className="scroll-mt-28 rounded-2xl border bg-card p-6 sm:p-8">
-        <CheckCircle2 aria-hidden="true" className="mb-4 h-9 w-9 text-primary" />
-        <h2 ref={successHeading} tabIndex={-1} className="text-2xl font-bold">{t.successTitle}</h2>
-        <p className="mt-3 text-muted-foreground">{t.successText(dayLabel(registeredDate), WORKSHOP_PHONE)}</p>
-        <Button asChild className="mt-5">
-          <a href={WORKSHOP_WHATSAPP}>{t.confirmWhatsApp}</a>
-        </Button>
-      </section>
+      <div className="min-w-0 space-y-6">
+        <section id="registration" className="scroll-mt-28 rounded-2xl border bg-card p-6 sm:p-8">
+          <CheckCircle2 aria-hidden="true" className="mb-4 h-9 w-9 text-primary" />
+          <h2 ref={successHeading} tabIndex={-1} className="text-2xl font-bold">{t.successTitle}</h2>
+          <p className="mt-3 text-muted-foreground">{t.successText(dayLabel(registration.date), WORKSHOP_PHONE)}</p>
+          <Button asChild className="mt-5">
+            <a href={WORKSHOP_WHATSAPP}>{t.confirmWhatsApp}</a>
+          </Button>
+        </section>
+        <WorkshopCourseOptions locale={locale} sessions={registration.sessions} />
+      </div>
     );
   }
 
-  return (
+  const registrationForm = (
     <section id="registration" aria-labelledby="registration-heading" className="scroll-mt-28 rounded-2xl border bg-card p-5 sm:p-8">
       <h2 id="registration-heading" className="text-2xl font-bold tracking-tight">{t.title}</h2>
       <p className="mb-6 mt-2 text-sm text-muted-foreground">{t.intro}</p>
@@ -236,5 +290,12 @@ export function WorkshopRegistrationForm({ dates, locale = "en" }: { dates: stri
         </fieldset>
       </form>
     </section>
+  );
+
+  return (
+    <div className="min-w-0 space-y-6">
+      {registrationForm}
+      <WorkshopCourseOptions locale={locale} />
+    </div>
   );
 }

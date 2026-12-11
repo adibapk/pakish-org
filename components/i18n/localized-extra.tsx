@@ -2,7 +2,7 @@ import { LocaleShell } from "@/components/i18n/localized-pages";
 import { Button } from "@/components/ui/button";
 import { WorkshopRegistrationForm } from "@/components/workshops/registration-form";
 import { COUNSELLING_WHATSAPP_URL } from "@/lib/delivery-model";
-import { LOCALE_META, absoluteLocalized, localizePath, type Locale } from "@/lib/i18n/config";
+import { LOCALE_META, absoluteLocalized, type Locale } from "@/lib/i18n/config";
 import { HELP_COPY, REFUND_COPY, TERMS_COPY, WE_COPY, type PolicyCopy } from "@/lib/i18n/pages";
 import { WORKSHOP_COPY, formatWorkshopDayLocalized } from "@/lib/i18n/workshops";
 import { FEE_SUPPORT_ADMISSION_PATH, WOMENS_EMPOWERMENT_CONTENT } from "@/lib/womens-empowerment";
@@ -63,7 +63,12 @@ export function LocalizedWorkshopsPage({ locale }: { locale: L }) {
             <span className="inline-flex items-center gap-2"><CalendarDays className="h-4 w-4" aria-hidden="true" />{copy.everyWeekend}</span>
             <span className="inline-flex items-center gap-2"><MapPin className="h-4 w-4" aria-hidden="true" />{copy.venue}</span>
           </div>
-          <Button asChild size="lg" variant="secondary" className="mt-7"><Link href="#registration">{copy.registerCta}</Link></Button>
+          <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+            <Button asChild size="lg" variant="secondary"><Link href="#registration">{copy.registerCta}</Link></Button>
+            <Link href="#course-options" className="text-sm font-medium underline underline-offset-4">
+              {copy.exploreCourses}
+            </Link>
+          </div>
         </div>
       </header>
       <div className="container grid items-start gap-6 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-8">
@@ -96,22 +101,6 @@ export function LocalizedWorkshopsPage({ locale }: { locale: L }) {
         </aside>
         <WorkshopRegistrationForm dates={days} locale={locale} />
       </div>
-      <section aria-labelledby="continue-learning" className="container pb-12">
-        <div className="rounded-2xl border bg-card p-6 sm:p-8">
-          <h2 id="continue-learning" className="text-2xl font-bold">{copy.continueTitle}</h2>
-          <ul className="mt-4 grid gap-5 sm:grid-cols-2">
-            <li>
-              <Link className="font-medium text-primary underline" href={localizePath("/courses/ai-productivity", locale)}>{copy.continueAi}</Link>
-              <p className="mt-1 text-muted-foreground">{copy.continueAiText}</p>
-            </li>
-            <li>
-              <Link className="font-medium text-primary underline" href={localizePath("/courses/business-english-professional-communication", locale)}>{copy.continueEnglish}</Link>
-              <p className="mt-1 text-muted-foreground">{copy.continueEnglishText}</p>
-            </li>
-          </ul>
-          <Link className="mt-5 inline-block text-primary underline" href={localizePath("/course-fees", locale)}>{copy.compareFees}</Link>
-        </div>
-      </section>
     </LocaleShell>
   );
 }
