@@ -3,7 +3,7 @@ import Link from "next/link";
 import { FooterSection } from "@/components/layout/sections/footer";
 import { Button } from "@/components/ui/button";
 import { WorkshopRegistrationForm } from "@/components/workshops/registration-form";
-import { getCoursePath } from "@/lib/courses";
+import { WORKSHOP_COPY } from "@/lib/i18n/workshops";
 import { createPageMetadata } from "@/lib/seo";
 import {
   formatSessionTime,
@@ -48,9 +48,14 @@ export default function WorkshopsPage() {
                 {workshop.venue}
               </span>
             </div>
-            <Button asChild size="lg" className="mt-7 bg-white text-[#073c32] hover:bg-emerald-50">
-              <Link href="#registration">Register for free</Link>
-            </Button>
+            <div className="mt-7 flex flex-wrap items-center gap-x-5 gap-y-3">
+              <Button asChild size="lg" className="bg-white text-[#073c32] hover:bg-emerald-50">
+                <Link href="#registration">Register for free</Link>
+              </Button>
+              <Link href="#course-options" className="text-sm font-medium underline underline-offset-4">
+                {WORKSHOP_COPY.en.exploreCourses}
+              </Link>
+            </div>
           </div>
         </header>
         <div className="container grid items-start gap-6 py-8 sm:py-12 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.55fr)] lg:gap-8">
@@ -94,26 +99,6 @@ export default function WorkshopsPage() {
           </aside>
           <WorkshopRegistrationForm dates={workshopDays} />
         </div>
-        <section aria-labelledby="continue-learning" className="container pb-12">
-          <div className="rounded-2xl border bg-card p-6 sm:p-8">
-            <h2 id="continue-learning" className="text-2xl font-bold">Continue learning after the workshop</h2>
-            <ul className="mt-4 grid gap-5 sm:grid-cols-2">
-              <li>
-                <Link className="font-medium text-primary underline" href={getCoursePath("ai-productivity")}>
-                  AI Productivity and Automation course
-                </Link>
-                <p className="mt-1 text-muted-foreground">Practise using AI for documents, research and recurring tasks in a live course.</p>
-              </li>
-              <li>
-                <Link className="font-medium text-primary underline" href={getCoursePath("business-english-professional-communication")}>
-                  Business English and Professional Communication course
-                </Link>
-                <p className="mt-1 text-muted-foreground">Work on emails, interviews and presentations in training tailored to your goals.</p>
-              </li>
-            </ul>
-            <Link className="mt-5 inline-block text-primary underline" href="/course-fees">Compare paid course fees and duration</Link>
-          </div>
-        </section>
       </div>
       <FooterSection />
     </>

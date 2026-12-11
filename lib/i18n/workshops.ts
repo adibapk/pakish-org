@@ -20,7 +20,10 @@ export interface WorkshopCopy {
   timingsNote: string;
   upcomingDates: string;
   stayInTouch: string;
+  exploreCourses: string;
   continueTitle: string;
+  courseInquiry: string;
+  courseInquiryNote: string;
   continueAi: string;
   continueAiText: string;
   continueEnglish: string;
@@ -71,7 +74,10 @@ const EN: WorkshopCopy = {
   timingsNote: "Suggested timings*, Pakistan time",
   upcomingDates: "Upcoming dates to request",
   stayInTouch: "* After submitting this form, please stay in touch on WhatsApp to confirm your seat and coordinate any changes to the suggested timings. Please arrive 10–15 minutes before your confirmed session.",
+  exploreCourses: "Explore related paid courses",
   continueTitle: "Continue learning after the workshop",
+  courseInquiry: "Ask about this course",
+  courseInquiryNote: "These are paid courses. Counselling is free, and we confirm the fee in writing before you pay.",
   continueAi: "AI Productivity and Automation course",
   continueAiText: "Practise using AI for documents, research and recurring tasks in a live course.",
   continueEnglish: "Business English and Professional Communication course",
@@ -127,7 +133,10 @@ const RUR: WorkshopCopy = {
   timingsNote: "Mujawwaza auqaat*, Pakistan ka waqt",
   upcomingDates: "Aane wali tareekhein",
   stayInTouch: "* Form bhejne ke baad seat ki tasdeeq aur waqt mein kisi tabdeeli ke liye WhatsApp par rabta rakhein. Tay shuda session se 10–15 minute pehle tashreef layein.",
+  exploreCourses: "Mutaliqa paid courses dekhein",
   continueTitle: "Workshop ke baad seekhna jari rakhein",
+  courseInquiry: "Is course ke bare mein poochein",
+  courseInquiryNote: "Yeh paid courses hain. Counselling muft hai aur payment se pehle fees likhit mein tay hoti hai.",
   continueAi: "AI Productivity aur Automation course",
   continueAiText: "Live course mein documents, research aur rozana ke kaam ke liye AI ka istemal seekhein.",
   continueEnglish: "Business English aur Professional Communication course",
@@ -199,7 +208,10 @@ const UR: WorkshopCopy = {
   timingsNote: "مجوزہ اوقات*، پاکستانی وقت",
   upcomingDates: "آنے والی تاریخیں",
   stayInTouch: "* فارم بھیجنے کے بعد نشست کی تصدیق اور وقت میں کسی تبدیلی کے لیے واٹس ایپ پر رابطہ رکھیں۔ طے شدہ سیشن سے 10 تا 15 منٹ پہلے تشریف لائیں۔",
+  exploreCourses: "متعلقہ بامعاوضہ کورسز دیکھیں",
   continueTitle: "ورکشاپ کے بعد سیکھنا جاری رکھیں",
+  courseInquiry: "اس کورس کے بارے میں پوچھیں",
+  courseInquiryNote: "ان کورسز کی فیس ہے۔ مشاورت مفت ہے اور ادائیگی سے پہلے فیس تحریری طور پر طے ہوتی ہے۔",
   continueAi: "اے آئی پروڈکٹیویٹی اور آٹومیشن کورس",
   continueAiText: "لائیو کورس میں دستاویزات، تحقیق اور روزمرہ کام کے لیے اے آئی کا استعمال سیکھیں۔",
   continueEnglish: "بزنس انگلش اور پیشہ ورانہ ابلاغ کورس",
