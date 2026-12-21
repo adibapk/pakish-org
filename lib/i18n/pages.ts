@@ -22,6 +22,7 @@ export interface WomensEmpowermentCopy {
   activities: { title: string; description: string }[];
   getInvolved: string;
   gatheringCta: string;
+  publicWorkshops: string;
   feeSupportTitle: string;
   feeSupportIntro: string;
   eligibility: string[];
@@ -63,6 +64,7 @@ export const WE_COPY: Record<L, WomensEmpowermentCopy> = {
     ],
     getInvolved: "Shamil hon",
     gatheringCta: "Agli gathering ke liye dilchaspi darj karein",
+    publicWorkshops: "Sab ke liye muft AI aur English workshops ki tareekhein dekhein",
     feeSupportTitle: "Zaroorat par mabni fees support",
     feeSupportIntro: "Fees support mehdood hai aur jaize se mashroot hai, is ki zamanat nahi. Darkhwast dene se pehle ye sharait dekh lein:",
     eligibility: [
@@ -88,6 +90,7 @@ export const WE_COPY: Record<L, WomensEmpowermentCopy> = {
     ],
     getInvolved: "شامل ہوں",
     gatheringCta: "اگلے اجتماع کے لیے دلچسپی درج کریں",
+    publicWorkshops: "سب کے لیے مفت اے آئی اور انگریزی ورکشاپس کی تاریخیں دیکھیں",
     feeSupportTitle: "ضرورت پر مبنی فیس معاونت",
     feeSupportIntro: "فیس معاونت محدود ہے اور جائزے سے مشروط ہے، اس کی ضمانت نہیں۔ درخواست دینے سے پہلے یہ شرائط دیکھ لیں:",
     eligibility: [
