@@ -13,6 +13,7 @@ import {
 } from "@/lib/womens-empowerment";
 import { createPageMetadata } from "@/lib/seo";
 import { ogImagePath } from "@/lib/og";
+import { WORKSHOP_PATH } from "@/lib/workshops";
 import { SITE_URL } from "@/lib/seo";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
 import Link from "next/link";
@@ -109,6 +110,11 @@ export default function WomensEmpowermentPage() {
               </Link>
             </Button>
           </div>
+          <p className="mt-5 text-sm text-muted-foreground">
+            <Link href={WORKSHOP_PATH} className="font-medium text-link underline underline-offset-4">
+              See dates for free public AI and English workshops
+            </Link>
+          </p>
         </section>
 
         <section

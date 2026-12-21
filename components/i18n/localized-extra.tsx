@@ -2,7 +2,7 @@ import { LocaleShell } from "@/components/i18n/localized-pages";
 import { Button } from "@/components/ui/button";
 import { WorkshopRegistrationForm } from "@/components/workshops/registration-form";
 import { COUNSELLING_WHATSAPP_URL } from "@/lib/delivery-model";
-import { LOCALE_META, absoluteLocalized, type Locale } from "@/lib/i18n/config";
+import { LOCALE_META, absoluteLocalized, localizePath, type Locale } from "@/lib/i18n/config";
 import { HELP_COPY, REFUND_COPY, TERMS_COPY, WE_COPY, type PolicyCopy } from "@/lib/i18n/pages";
 import { WORKSHOP_COPY, formatWorkshopDayLocalized } from "@/lib/i18n/workshops";
 import { FEE_SUPPORT_ADMISSION_PATH, WOMENS_EMPOWERMENT_CONTENT } from "@/lib/womens-empowerment";
@@ -11,6 +11,7 @@ import {
   getUpcomingWorkshopDays,
   WORKSHOP_EMAIL,
   WORKSHOP_PHONE,
+  WORKSHOP_PATH,
   WORKSHOP_WHATSAPP,
   workshop,
 } from "@/lib/workshops";
@@ -128,6 +129,11 @@ export function LocalizedWomensEmpowermentPage({ locale }: { locale: L }) {
         <section className="space-y-3">
           <h2 className="text-2xl font-bold">{copy.getInvolved}</h2>
           <Button asChild><Link href={WOMENS_EMPOWERMENT_CONTENT.gatheringInterestPath}>{copy.gatheringCta}</Link></Button>
+          <p className="text-sm text-muted-foreground">
+            <Link href={localizePath(WORKSHOP_PATH, locale)} className="font-medium text-link underline underline-offset-4">
+              {copy.publicWorkshops}
+            </Link>
+          </p>
         </section>
         <section className="space-y-3 rounded-[1.25rem] border border-border bg-secondary/50 p-6">
           <h2 className="text-2xl font-bold">{copy.feeSupportTitle}</h2>
