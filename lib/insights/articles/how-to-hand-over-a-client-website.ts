@@ -57,7 +57,7 @@ export const websiteHandoverArticle: InsightArticle = {
     },
     {
       type: "p",
-      content: "For a second domain and hosting comparison, check [Samina.pk](https://samina.pk/) and [Qaseem.pk](https://qaseem.pk/) for publicly listed services. For each provider, record whether you can confirm who manages domain renewals, DNS and hosting support. If a site is temporarily unavailable or a detail is missing, mark that field as pending.",
+      content: "For another hosting provider example, review [Qaseem.pk](https://qaseem.pk/) and note what you can verify about domain renewals, DNS and hosting support. Then use [Samina Art Studio](https://samina.pk/) as a small-business website example. In a practice handover, decide who would update the artwork and contact details, and ask the owner who controls the domain and can restore a backup. Mark any unverified details as pending.",
     },
     {
       type: "h2",
