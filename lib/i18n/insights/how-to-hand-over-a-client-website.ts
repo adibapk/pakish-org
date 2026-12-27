@@ -61,7 +61,7 @@ export const websiteHandoverTranslations: InsightTranslationSet = {
       {
         type: "p",
         content:
-          "Domain aur hosting ke doosre muqable ke liye [Samina.pk](https://samina.pk/) aur [Qaseem.pk](https://qaseem.pk/) par aam tor par listed services dekhein. Har provider ke liye record karein ke kya aap confirm kar sakte hain ke domain renewals, DNS aur hosting support kaun sambhalta hai. Agar koi site waqti tor par band ho ya koi tafseel na mile, to us field ko pending mark karein.",
+          "Hosting provider ki ek aur misaal ke liye [Qaseem.pk](https://qaseem.pk/) dekhein aur domain renewal, DNS aur hosting support ke bare mein sirf tasdeeq shuda tafseel likhein. Phir [Samina Art Studio](https://samina.pk/) ko ek chhotay karobar ki website ki misaal banayein. Handover ki mashq mein tay karein ke artwork aur rabtay ki tafseel kaun update karega. Maalik se poochhein ke domain kis ke control mein hai aur backup kaun restore kar sakta hai. Jis baat ki tasdeeq na ho, usay pending mark karein.",
       },
       {
         type: "h2",
@@ -139,7 +139,7 @@ export const websiteHandoverTranslations: InsightTranslationSet = {
       {
         type: "p",
         content:
-          "ڈومین اور ہوسٹنگ کے دوسرے موازنے کے لیے [Samina.pk](https://samina.pk/) اور [Qaseem.pk](https://qaseem.pk/) پر عوامی طور پر درج سروسز دیکھیں۔ ہر فراہم کنندہ کے لیے ریکارڈ کریں کہ کیا آپ تصدیق کر سکتے ہیں کہ ڈومین کی تجدید، ڈی این ایس اور ہوسٹنگ سپورٹ کون سنبھالتا ہے۔ اگر کوئی سائٹ عارضی طور پر دستیاب نہ ہو یا کوئی تفصیل نہ ملے تو اس خانے کو زیرِ التوا نشان زد کریں۔",
+          "ہوسٹنگ فراہم کنندہ کی ایک اور مثال کے لیے [Qaseem.pk](https://qaseem.pk/) دیکھیں اور ڈومین کی تجدید، ڈی این ایس اور ہوسٹنگ سپورٹ کے بارے میں صرف تصدیق شدہ تفصیلات درج کریں۔ پھر [Samina Art Studio](https://samina.pk/) کو ایک چھوٹے کاروبار کی ویب سائٹ کی مثال کے طور پر دیکھیں۔ ویب سائٹ کی حوالگی کی مشق میں طے کریں کہ فن پاروں اور رابطے کی تفصیلات کو کون اپ ڈیٹ کرے گا۔ مالک سے پوچھیں کہ ڈومین کا کنٹرول کس کے پاس ہے اور بیک اپ کون بحال کر سکتا ہے۔ جس بات کی تصدیق نہ ہو اسے زیرِ التوا لکھیں۔",
       },
       {
         type: "h2",
